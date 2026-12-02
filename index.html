@@ -9,58 +9,68 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-cream: #FFFDF5;
-    --dot-color: #EFE5C8;
-    --ink-dark: #3B281E;
-    --ink-soft: #6F5D52;
-    --crimson: #B42318;
-    --crimson-hover: #991B1B;
-    --gold-lid: #EAB308;
-    --gold-lid-dark: #CA8A04;
-    --glass-fill: rgba(235, 248, 250, 0.72);
-    --card-mint: #E2F2E9;
+    --bg-main: #FFFDF3;
+    --dot-color: #F2E3B6;
+    --ink-dark: #3B2820;
+    --ink-muted: #6F5B50;
+    --primary: #A62626;
+    --primary-hover: #8E1F1F;
+    --lid-fill: #E5B94C;
+    --lid-shade: #CFA035;
+    --glass-fill: #E3F1F0;
+    --card-mint: #E2EFE7;
     --card-cream: #FDF6E2;
-    --card-pink: #FCE7EC;
-    --card-lavender: #ECE8F8;
+    --card-pink: #FBE4EA;
     --purple-cta: #7C3AED;
     --purple-cta-hover: #6D28D9;
   }
 
-  /* Look Themes from Video 2 */
-  body[data-look="cotton-candy"] {
-    --bg-cream: #FFF6FA;
-    --dot-color: #F9D8E6;
-    --ink-dark: #432838;
-    --ink-soft: #7B586D;
-    --crimson: #BE185D;
-    --crimson-hover: #9D174D;
-    --gold-lid: #F472B6;
-    --gold-lid-dark: #DB2777;
-    --card-mint: #FCE7F3;
+  /* Theme: Cotton Candy */
+  body[data-theme="cotton-candy"] {
+    --bg-main: #FFF6FA;
+    --dot-color: #F7D3E3;
+    --ink-dark: #432434;
+    --ink-muted: #7B5267;
+    --primary: #B8296B;
+    --primary-hover: #9C1F58;
+    --lid-fill: #F2A5C6;
+    --lid-shade: #DB84AA;
+    --glass-fill: #FCEBF3;
+    --card-mint: #FCE6F0;
+    --card-cream: #FFF3F8;
+    --card-pink: #F9DCE9;
   }
 
-  body[data-look="mint-tin"] {
-    --bg-cream: #F4FBF8;
-    --dot-color: #D2EDE2;
-    --ink-dark: #1F3A30;
-    --ink-soft: #4F6F63;
-    --crimson: #0F766E;
-    --crimson-hover: #115E59;
-    --gold-lid: #34D399;
-    --gold-lid-dark: #059669;
-    --card-mint: #E0F5EC;
+  /* Theme: Mint Tin */
+  body[data-theme="mint-tin"] {
+    --bg-main: #F4FBF8;
+    --dot-color: #CDEBD9;
+    --ink-dark: #223B31;
+    --ink-muted: #4E6E60;
+    --primary: #1F7A5A;
+    --primary-hover: #176147;
+    --lid-fill: #84CCA9;
+    --lid-shade: #65B28D;
+    --glass-fill: #E2F4EC;
+    --card-mint: #DFF2E9;
+    --card-cream: #F1FAF5;
+    --card-pink: #E6F6EF;
   }
 
-  body[data-look="lemonade"] {
-    --bg-cream: #FFFDF0;
-    --dot-color: #F7EBAC;
-    --ink-dark: #3D3518;
-    --ink-soft: #73683E;
-    --crimson: #B45309;
-    --crimson-hover: #92400E;
-    --gold-lid: #FACC15;
-    --gold-lid-dark: #CA8A04;
-    --card-mint: #FEF3C7;
+  /* Theme: Lemonade */
+  body[data-theme="lemonade"] {
+    --bg-main: #FFFDF0;
+    --dot-color: #F7E8A4;
+    --ink-dark: #3E361B;
+    --ink-muted: #70653E;
+    --primary: #B86B14;
+    --primary-hover: #99560D;
+    --lid-fill: #F2D24B;
+    --lid-shade: #D6B42E;
+    --glass-fill: #FFF8D8;
+    --card-mint: #FFF6CC;
+    --card-cream: #FFFBE6;
+    --card-pink: #FDEFC2;
   }
 
   * {
@@ -72,140 +82,135 @@
     margin: 0;
     padding: 0;
     min-height: 100dvh;
-    background-color: var(--bg-cream);
+    background-color: var(--bg-main);
     background-image: radial-gradient(var(--dot-color) 2.2px, transparent 2.2px);
     background-size: 24px 24px;
     color: var(--ink-dark);
     font-family: 'Nunito', sans-serif;
     overflow-x: hidden;
+    transition: background-color 0.28s ease;
   }
 
   /* =========================================================
-     VIEW 1: LIVE INTERACTIVE JAR EXPERIENCE (MATCHING VIDEO 1)
+     VIEW 1: LIVE PREVIEW EXPERIENCE (VIDEO 1)
      ========================================================= */
-  .live-view {
+  #liveView {
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 64px 22px 96px;
-    text-align: center;
+    padding: 20px 20px 88px;
     position: relative;
   }
 
-  .live-view.hidden { display: none; }
+  #liveView.hidden { display: none; }
 
-  /* Floating Top Watermark Pill */
-  .watermark-pill {
-    position: fixed;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 45;
-    background: rgba(255, 253, 246, 0.92);
-    backdrop-filter: blur(6px);
-    border: 1.5px solid #E5D9C3;
-    border-radius: 14px;
-    padding: 5px 14px 6px;
-    box-shadow: 0 4px 14px rgba(59, 40, 30, 0.08);
+  .stage-container {
+    width: 100%;
+    max-width: 420px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    line-height: 1.2;
-    cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-    max-width: calc(100vw - 32px);
-  }
-
-  .watermark-pill:hover {
-    transform: translateX(-50%) translateY(-1px);
-    box-shadow: 0 6px 18px rgba(59, 40, 30, 0.12);
-  }
-
-  .watermark-brand {
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: var(--ink-dark);
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .watermark-brand .wm-heart {
-    color: #F43F5E;
-    font-size: 0.76rem;
-  }
-
-  .watermark-sub {
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-    white-space: nowrap;
-  }
-
-  body.shared-gift-mode .watermark-pill {
-    display: none;
+    text-align: center;
   }
 
   .screen {
     width: 100%;
-    max-width: 420px;
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    animation: fadeInScale 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: screenFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .screen.active { display: flex; }
 
-  @keyframes fadeInScale {
-    from { opacity: 0; transform: translateY(10px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+  @keyframes screenFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Handwritten Caveat Headings matching Video 1 */
+  /* Handwritten Titles (Video 1 Exact Style) */
   .hand-title {
     font-family: 'Caveat', cursive;
-    font-size: 2.35rem;
     font-weight: 700;
+    font-size: 2.35rem;
     line-height: 1.12;
-    margin: 0 0 14px;
     color: var(--ink-dark);
+    margin: 0 0 12px;
+    letter-spacing: 0.2px;
   }
 
   .hand-title .accent-name {
-    color: var(--crimson);
+    color: var(--primary);
   }
 
-  .small-handle {
-    font-family: 'Caveat', cursive;
-    font-size: 1.35rem;
-    color: var(--ink-soft);
-    margin: 0 0 2px;
+  .top-micro-tag {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(59, 40, 32, 0.14);
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
   }
 
-  .body-copy {
-    font-size: 1.05rem;
+  /* Always-Visible Top Watermark Badge */
+  .site-watermark-badge {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(59, 40, 32, 0.18);
+    border-radius: 999px;
+    padding: 5px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--ink-dark);
+    box-shadow: 0 4px 12px rgba(59, 40, 32, 0.09);
+    z-index: 48;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .site-watermark-badge .wm-heart {
+    color: var(--primary);
+  }
+
+  .site-watermark-badge .wm-sub {
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .body-line {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.02rem;
     font-weight: 600;
     line-height: 1.45;
-    color: var(--ink-soft);
+    color: var(--ink-muted);
     margin: 6px 0 18px;
     max-width: 310px;
   }
 
-  /* Hand-Drawn Jar */
-  .jar-wrap {
+  /* Jar Box & Animations */
+  .jar-box {
     width: 215px;
-    height: 255px;
-    margin: 4px auto 12px;
+    height: 265px;
+    margin: 6px auto 10px;
     cursor: pointer;
     position: relative;
     transition: transform 0.25s ease;
   }
 
-  .jar-wrap:active { transform: scale(0.96); }
+  .jar-box:active { transform: scale(0.97); }
 
   .jar-svg {
     width: 100%;
@@ -213,47 +218,48 @@
     overflow: visible;
   }
 
-  .jar-wobble {
-    animation: jarWobble 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  .jar-shake {
+    animation: jarShake 0.58s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     transform-origin: 50% 85%;
   }
 
-  @keyframes jarWobble {
+  @keyframes jarShake {
     0%, 100% { transform: rotate(0deg); }
-    20% { transform: rotate(-7deg) translateY(-3px); }
-    40% { transform: rotate(6.5deg) translateY(-2px); }
-    60% { transform: rotate(-4.5deg); }
-    80% { transform: rotate(2.5deg); }
+    18% { transform: rotate(-8deg) translateY(-3px); }
+    36% { transform: rotate(7deg) translateY(-2px); }
+    54% { transform: rotate(-5deg); }
+    72% { transform: rotate(3.5deg); }
+    88% { transform: rotate(-1.5deg); }
   }
 
-  .lid-group {
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
-    transform-origin: 115px 40px;
+  .jar-lid {
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    transform-origin: 110px 35px;
   }
 
-  .jar-open .lid-group {
-    transform: translate(34px, -28px) rotate(24deg);
+  .jar-opened .jar-lid {
+    transform: translate(35px, -28px) rotate(26deg);
     opacity: 0;
   }
 
-  .jar-tipped {
-    transform: rotate(-56deg) translate(-12px, 10px);
-    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  .jar-tipped-anim {
+    transform: rotate(-64deg) translate(-12px, 14px);
+    transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  /* Crimson Primary Pill Button (Video 1) */
-  .crimson-btn {
-    background: var(--crimson);
+  /* Buttons (Video 1 Exact Red & Dashed Pills) */
+  .btn-primary-red {
+    background: var(--primary);
     color: #FFFFFF;
-    border: none;
-    border-radius: 999px;
-    padding: 14px 34px;
+    border: 2px solid var(--ink-dark);
     font-family: 'Nunito', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 800;
+    font-size: 1.02rem;
+    padding: 13px 34px;
+    border-radius: 999px;
     cursor: pointer;
-    box-shadow: 0 6px 16px rgba(180, 35, 24, 0.24);
-    transition: transform 0.16s ease, background 0.16s ease;
+    box-shadow: 0 4px 0 var(--ink-dark);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -261,64 +267,101 @@
     text-decoration: none;
   }
 
-  .crimson-btn:hover { background: var(--crimson-hover); transform: translateY(-1px); }
-  .crimson-btn:active { transform: scale(0.97); }
-  .crimson-btn:disabled { opacity: 0.75; cursor: wait; }
-
-  /* Dashed Secondary Pill Button ("Turn on shake" / "Shake it again") */
-  .dashed-btn {
-    background: rgba(255, 253, 245, 0.92);
-    color: var(--crimson);
-    border: 2px dashed var(--crimson);
-    border-radius: 999px;
-    padding: 10px 26px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.96rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.16s ease, background 0.16s ease;
+  .btn-primary-red:hover { background: var(--primary-hover); }
+  .btn-primary-red:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--ink-dark);
   }
 
-  .dashed-btn:hover { background: #FFF5F5; }
-  .dashed-btn:active { transform: scale(0.97); }
+  .btn-dashed-shake {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--primary);
+    border: 2px dashed var(--primary);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.94rem;
+    padding: 10px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
 
-  /* Folded Envelope -> Unfolded Ruled Notepad Card (Video 1) */
-  .note-display-area {
+  .btn-dashed-shake:active { transform: scale(0.96); }
+
+  .btn-outline-red {
+    background: #FFFFFF;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.98rem;
+    padding: 11px 28px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(59, 40, 32, 0.08);
+    transition: transform 0.15s ease;
+  }
+
+  .btn-outline-red:active { transform: scale(0.96); }
+
+  .btn-wa-green {
+    background: #1FA855;
+    color: #FFFFFF;
+    border: 2px solid var(--ink-dark);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 11px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 3px 0 var(--ink-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Folded Envelope -> Unfolded Ruled Notepad Card (Video 1 Screen 2) */
+  .note-wrapper {
     width: 100%;
-    min-height: 225px;
+    max-width: 330px;
+    margin: 4px auto 10px;
+    min-height: 185px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 4px 0 8px;
   }
 
   .ruled-note-card {
     width: 100%;
-    max-width: 330px;
     background-color: var(--card-mint);
-    border: 2.4px solid var(--ink-dark);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 8px 20px rgba(59, 40, 30, 0.1);
-    animation: unfoldNote 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    cursor: pointer;
-  }
-
-  @keyframes unfoldNote {
-    0% { opacity: 0; transform: scaleY(0.38) translateY(-16px); }
-    55% { opacity: 1; transform: scaleY(1.03) translateY(0); }
-    100% { opacity: 1; transform: scaleY(1) translateY(0); }
-  }
-
-  .ruled-note-top {
-    padding: 16px 18px 12px;
-    border-bottom: 2.2px solid var(--ink-dark);
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0px,
-      transparent 17px,
-      rgba(59, 40, 30, 0.11) 18px
+      transparent 29px,
+      rgba(59, 40, 32, 0.16) 30px
     );
+    border: 2.2px solid var(--ink-dark);
+    border-radius: 16px;
+    padding: 16px 20px 22px;
+    box-shadow: 0 8px 20px rgba(59, 40, 32, 0.12);
+    text-align: center;
+    position: relative;
+    animation: unfoldCard 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes unfoldCard {
+    0% {
+      opacity: 0;
+      transform: scaleY(0.35) scaleX(0.82) translateY(-16px);
+    }
+    55% {
+      opacity: 1;
+      transform: scaleY(1.03) scaleX(1.01) translateY(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scaleY(1) scaleX(1) translateY(0);
+    }
   }
 
   .ruled-note-title {
@@ -326,93 +369,89 @@
     font-size: 1.75rem;
     font-weight: 700;
     color: var(--ink-dark);
-    margin: 0;
+    margin: 0 0 10px;
   }
 
-  .ruled-note-bottom {
-    padding: 20px 20px 24px;
-    min-height: 118px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 23px,
-      rgba(59, 40, 30, 0.08) 24px
-    );
-  }
-
-  .ruled-note-text {
+  .ruled-note-body {
     font-family: 'Caveat', cursive;
-    font-size: 1.62rem;
+    font-size: 1.55rem;
     font-weight: 600;
     line-height: 1.28;
     color: var(--ink-dark);
-    margin: 0;
+    margin: 6px 0 0;
   }
 
-  /* Biggest Reason Letter Card (Screen 3) */
+  .progress-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  /* Biggest Reason Card (Video 1 Screen 3) */
   .biggest-letter-card {
     width: 100%;
     max-width: 335px;
-    background: #FFFDF9;
+    background: #FFFFFF;
     border: 2.4px solid var(--ink-dark);
     border-radius: 18px;
-    padding: 20px 22px 22px;
-    box-shadow: 0 10px 24px rgba(59, 40, 30, 0.12);
-    margin: 6px 0 16px;
-    animation: unfoldNote 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    padding: 20px 22px;
+    margin: -18px auto 16px;
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 10px 24px rgba(59, 40, 32, 0.14);
+    animation: unfoldCard 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .biggest-letter-heading {
     font-family: 'Caveat', cursive;
-    font-size: 1.85rem;
+    font-size: 1.9rem;
     font-weight: 700;
-    color: var(--crimson);
-    margin: 0 0 10px;
+    color: var(--primary);
+    margin: 0 0 8px;
   }
 
-  .biggest-letter-body {
-    font-size: 0.98rem;
+  .biggest-letter-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.96rem;
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 1.52;
     color: var(--ink-dark);
     margin: 0;
   }
 
-  /* 3 Polaroids (Screen 4) */
-  .polaroids-wrap {
+  /* 3 Polaroids (Video 1 Screen 4) */
+  .polaroids-fan {
     position: relative;
-    width: 320px;
-    height: 220px;
-    margin: 12px auto 12px;
+    width: 325px;
+    height: 225px;
+    margin: 10px auto 14px;
   }
 
   .polaroid-item {
     position: absolute;
-    width: 124px;
+    width: 132px;
     background: #FFFFFF;
-    border: 2.2px solid var(--ink-dark);
-    border-radius: 8px;
-    padding: 6px 6px 8px;
-    box-shadow: 0 6px 14px rgba(59, 40, 30, 0.14);
+    padding: 7px 7px 22px;
+    border: 1.8px solid var(--ink-dark);
+    border-radius: 4px;
+    box-shadow: 0 8px 18px rgba(59, 40, 32, 0.16);
     cursor: pointer;
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s;
   }
 
-  .polaroid-item img, .polaroid-item .cat-svg-box {
+  .polaroid-item img, .polaroid-art {
     width: 100%;
-    height: 118px;
+    height: 122px;
     object-fit: cover;
-    border-radius: 4px;
     display: block;
-    border: 1.5px solid rgba(59, 40, 30, 0.15);
+    border: 1px solid rgba(59, 40, 32, 0.12);
+    border-radius: 2px;
   }
 
   .polaroid-cap {
     font-family: 'Caveat', cursive;
-    font-size: 1.18rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--ink-dark);
     margin-top: 5px;
@@ -422,82 +461,161 @@
     text-overflow: ellipsis;
   }
 
-  .polaroid-item:nth-child(1) { left: 4px; top: 22px; transform: rotate(-9deg); z-index: 1; }
-  .polaroid-item:nth-child(2) { left: 98px; top: 8px; transform: rotate(0deg); z-index: 3; }
-  .polaroid-item:nth-child(3) { right: 4px; top: 22px; transform: rotate(9deg); z-index: 2; }
+  .polaroid-sticker {
+    position: absolute;
+    top: -10px;
+    right: -8px;
+    font-size: 1.25rem;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.15));
+  }
+
+  .polaroid-item:nth-child(1) { left: 4px; top: 18px; transform: rotate(-9deg); z-index: 1; }
+  .polaroid-item:nth-child(2) { left: 96px; top: 6px; transform: rotate(0deg); z-index: 3; }
+  .polaroid-item:nth-child(3) { right: 4px; top: 18px; transform: rotate(9deg); z-index: 2; }
   .polaroid-item.zoomed { transform: scale(1.38) rotate(0deg) !important; z-index: 30 !important; }
 
-  /* Floating Sound Button (Bottom Right above bar) */
+  /* Floating Sound Button (Bottom Right above bar in Video 1) */
   .sound-fab {
     position: fixed;
     right: 18px;
-    bottom: 86px;
-    width: 46px;
-    height: 46px;
+    bottom: 84px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: #F6EEDD;
-    border: 1.5px solid #E5D9C3;
-    color: var(--crimson);
+    background: #F6E9D2;
+    border: 1.5px solid rgba(59, 40, 32, 0.18);
+    color: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(59, 40, 30, 0.12);
-    z-index: 40;
-    transition: transform 0.15s ease;
+    box-shadow: 0 4px 12px rgba(59, 40, 32, 0.12);
+    z-index: 45;
   }
 
-  .sound-fab:active { transform: scale(0.93); }
-
-  /* Bottom Bar with ONLY "Make it yours" */
-  .bottom-cta-bar {
+  /* Bottom Bar from Video 1 ("← Back" + "Make it yours") */
+  .live-bottom-bar {
     position: fixed;
-    bottom: 0;
     left: 0;
     right: 0;
+    bottom: 0;
+    height: 68px;
     background: #FFFFFF;
-    border-top: 1px solid #ECE6DA;
-    padding: 12px 16px;
+    border-top: 1px solid #ECE7DF;
+    padding: 10px 14px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    gap: 10px;
     z-index: 50;
   }
 
-  body.shared-gift-mode .bottom-cta-bar {
-    display: none;
+  .btn-back-pill {
+    background: #F5F5F7;
+    color: #1F1F24;
+    border: 1px solid #E2E2E8;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0 18px;
+    height: 46px;
+    border-radius: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
-  body.shared-gift-mode .sound-fab {
-    bottom: 22px;
-  }
-
-  .make-yours-btn {
-    width: 100%;
-    max-width: 440px;
+  .btn-make-yours {
+    flex: 1;
+    height: 46px;
     background: var(--purple-cta);
     color: #FFFFFF;
     border: none;
     border-radius: 14px;
-    padding: 14px 20px;
     font-family: 'Nunito', sans-serif;
-    font-size: 1.05rem;
     font-weight: 800;
+    font-size: 1.02rem;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
-    transition: background 0.16s ease, transform 0.15s ease;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+    transition: background 0.18s ease, transform 0.12s ease;
   }
 
-  .make-yours-btn:hover { background: var(--purple-cta-hover); }
-  .make-yours-btn:active { transform: scale(0.98); }
+  .btn-make-yours:hover { background: var(--purple-cta-hover); }
+  .btn-make-yours:active { transform: scale(0.98); }
 
-  /* =========================================================
-     SHARE LINK MODAL ("Make it live" POPUP)
-     ========================================================= */
+  /* Recipient Clean Gift Mode when opened via #data= link */
+  body.shared-gift-mode .live-bottom-bar { display: none; }
+  body.shared-gift-mode #liveView { padding-bottom: 28px; }
+  body.shared-gift-mode .sound-fab { bottom: 22px; }
+
+  .subtle-customize-pill {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(59, 40, 32, 0.16);
+    color: var(--ink-muted);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    z-index: 45;
+    display: none;
+    box-shadow: 0 2px 8px rgba(59, 40, 32, 0.08);
+  }
+  body.shared-gift-mode .subtle-customize-pill { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* Preview Watermark Pill (Visible before "Make it live", hidden on shared links) */
+  .watermark-banner {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+    border: 1.5px solid rgba(59, 40, 32, 0.16);
+    border-radius: 14px;
+    padding: 6px 14px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(59, 40, 32, 0.08);
+    z-index: 44;
+    cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.2s ease;
+    max-width: 90vw;
+  }
+  .watermark-banner:hover {
+    transform: translateX(-50%) scale(1.02);
+  }
+  .watermark-brand {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--ink-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .watermark-brand span {
+    color: var(--primary);
+  }
+  .watermark-sub {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-top: 1px;
+  }
+  body.shared-gift-mode .watermark-banner {
+    display: none;
+  }
+
+  /* "Your jar is live!" Share Modal */
   .share-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(31, 41, 55, 0.55);
+    background: rgba(30, 27, 36, 0.55);
     backdrop-filter: blur(4px);
     display: none;
     align-items: center;
@@ -505,43 +623,29 @@
     padding: 18px;
     z-index: 120;
   }
-
   .share-modal-backdrop.open { display: flex; }
 
   .share-modal-card {
     background: #FFFFFF;
+    border: 2.2px solid var(--ink-dark);
     border-radius: 22px;
     width: 100%;
-    max-width: 420px;
-    padding: 24px 22px;
+    max-width: 400px;
+    padding: 22px 20px;
     text-align: center;
-    box-shadow: 0 20px 45px rgba(17, 24, 39, 0.25);
-    animation: fadeInScale 0.3s ease forwards;
-  }
-
-  .share-modal-title {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: #111827;
-    margin: 0 0 6px;
-  }
-
-  .share-modal-desc {
-    font-size: 0.9rem;
-    color: #6B7280;
-    margin: 0 0 16px;
-    line-height: 1.45;
+    box-shadow: 0 18px 42px rgba(30, 27, 36, 0.25);
+    animation: unfoldCard 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .share-link-box {
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #F3F4F6;
-    border: 1.5px solid #E5E7EB;
+    background: #F4F3F6;
+    border: 1.5px solid #DFDDE6;
     border-radius: 12px;
     padding: 8px 10px;
-    margin-bottom: 14px;
+    margin: 14px 0 12px;
   }
 
   .share-link-input {
@@ -549,85 +653,46 @@
     border: none;
     background: transparent;
     font-family: 'Nunito', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #374151;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #3B3744;
     outline: none;
     min-width: 0;
   }
 
-  .copy-link-btn {
+  .btn-copy-link {
     background: var(--purple-cta);
     color: #FFFFFF;
     border: none;
     border-radius: 9px;
     padding: 8px 14px;
     font-family: 'Nunito', sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 800;
     cursor: pointer;
-    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
   }
-
-  .copy-link-btn.copied { background: #10B981; }
-
-  .share-actions-row {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .wa-share-direct {
-    background: #22C55E;
-    color: #FFFFFF;
-    text-decoration: none;
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-weight: 800;
-    font-size: 0.95rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .close-share-btn {
-    background: #F3F4F6;
-    color: #374151;
-    border: none;
-    border-radius: 12px;
-    padding: 11px 16px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 0.92rem;
-    cursor: pointer;
-  }
-
-  .host-note {
-    margin-top: 12px;
-    font-size: 0.78rem;
-    color: #9CA3AF;
-    line-height: 1.4;
-  }
+  .btn-copy-link.copied { background: #1FA855; }
 
   /* =========================================================
-     VIEW 2: "MAKE IT YOURS" EDITOR (MATCHING VIDEO 2 EXACTLY)
+     VIEW 2: "MAKE IT YOURS" EDITOR (VIDEO 2 EXACT REPLICA)
      ========================================================= */
-  .editor-view {
+  #editorView {
     display: none;
     min-height: 100dvh;
-    background: #F7F6FA;
-    color: #1F2937;
+    background: #F6F5F8;
+    color: #1E1B24;
     padding-bottom: 84px;
   }
 
-  .editor-view.active { display: block; }
+  #editorView.active { display: block; }
 
-  .editor-header {
+  .editor-topbar {
     position: sticky;
     top: 0;
     background: #FFFFFF;
-    border-bottom: 1px solid #ECEAF2;
+    border-bottom: 1px solid #EAE8EE;
     padding: 12px 16px;
     display: flex;
     align-items: center;
@@ -635,102 +700,116 @@
     z-index: 60;
   }
 
-  .editor-header-left {
+  .editor-back-title {
     display: flex;
     align-items: center;
     gap: 10px;
     font-weight: 800;
-    font-size: 1rem;
-    color: #111827;
-  }
-
-  .editor-back-arrow {
+    font-size: 1.02rem;
+    cursor: pointer;
     background: none;
     border: none;
-    font-size: 1.25rem;
-    cursor: pointer;
-    color: #111827;
-    padding: 4px 6px;
+    color: #1E1B24;
+    padding: 0;
   }
 
   .saved-badge {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #16A34A;
+    color: #1E7E48;
     display: flex;
     align-items: center;
     gap: 4px;
   }
 
-  .editor-container {
-    max-width: 480px;
+  .editor-body {
+    max-width: 520px;
     margin: 0 auto;
     padding: 16px;
   }
 
-  /* Live Mini Phone Preview Card */
-  .phone-preview-shell {
-    width: 190px;
-    margin: 4px auto 18px;
-    background: var(--bg-cream);
-    background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
-    background-size: 14px 14px;
-    border: 4px solid #1F2937;
-    border-radius: 26px;
-    padding: 14px 10px 16px;
-    text-align: center;
-    box-shadow: 0 12px 26px rgba(17, 24, 39, 0.12);
+  /* Mini Phone Live Preview Frame (Video 2 Top) */
+  .phone-preview-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
   }
 
-  .phone-preview-title {
+  .mini-phone-frame {
+    width: 196px;
+    height: 318px;
+    border-radius: 28px;
+    border: 5px solid #1E1B24;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(30, 27, 36, 0.14);
+    overflow: hidden;
+  }
+
+  .mini-phone-title {
     font-family: 'Caveat', cursive;
-    font-size: 1.15rem;
     font-weight: 700;
+    font-size: 1.18rem;
     line-height: 1.1;
     color: var(--ink-dark);
-    margin: 4px 0 8px;
+    margin: 4px 0;
   }
 
-  .phone-preview-title span { color: var(--crimson); }
+  .mini-phone-title span { color: var(--primary); }
 
-  .phone-preview-btn {
-    background: var(--crimson);
+  .mini-phone-sub {
+    font-size: 0.62rem;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .mini-phone-btn {
+    background: var(--primary);
     color: #FFF;
-    font-size: 0.65rem;
-    font-weight: 700;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 6px 16px;
     border-radius: 999px;
-    padding: 5px 14px;
-    display: inline-block;
-    margin-top: 6px;
+    border: 1.5px solid var(--ink-dark);
   }
 
-  /* Pick a Look */
+  /* Pick a Look Cards (Video 2) */
   .section-heading {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 800;
-    color: #111827;
-    margin: 10px 0 10px;
+    margin: 0 0 10px;
+    color: #1E1B24;
   }
 
   .look-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: 8px;
+    margin-bottom: 16px;
   }
 
   .look-card {
     background: #FFFFFF;
-    border: 2px solid #E5E7EB;
+    border: 2px solid #E5E3EA;
     border-radius: 16px;
-    padding: 10px 6px;
+    padding: 10px 6px 8px;
     text-align: center;
     cursor: pointer;
     position: relative;
-    transition: border-color 0.15s ease;
+    transition: border-color 0.18s ease, transform 0.15s ease;
   }
 
-  .look-card.selected { border-color: var(--purple-cta); }
+  .look-card.selected {
+    border-color: var(--purple-cta);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.14);
+  }
 
   .look-check {
     position: absolute;
@@ -742,50 +821,59 @@
     background: var(--purple-cta);
     color: #FFF;
     font-size: 0.72rem;
+    font-weight: 800;
     display: none;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
   }
 
   .look-card.selected .look-check { display: flex; }
 
-  .look-swatch {
-    width: 44px;
-    height: 44px;
-    margin: 0 auto 6px;
+  .look-swatch-box {
+    width: 100%;
+    height: 54px;
     border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     position: relative;
     overflow: hidden;
-    border: 1px solid rgba(0,0,0,0.08);
+    margin-bottom: 6px;
   }
 
-  .look-swatch-blob {
+  .look-line {
+    height: 4px;
+    border-radius: 4px;
+    width: 72%;
+  }
+
+  .look-blob {
     position: absolute;
-    bottom: -6px;
     right: -6px;
-    width: 26px;
-    height: 26px;
+    bottom: -6px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
   }
 
   .look-name {
     font-size: 0.75rem;
-    font-weight: 700;
-    color: #374151;
+    font-weight: 800;
+    color: #2A2730;
   }
 
-  /* Accordion Cards */
-  .accordion-card {
+  /* Accordion Cards (Video 2 Exact Sections) */
+  .acc-card {
     background: #FFFFFF;
-    border: 1px solid #ECEAF2;
+    border: 1px solid #EAE8EE;
     border-radius: 18px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.03);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
   }
 
-  .accordion-header {
+  .acc-header {
     width: 100%;
     background: #FFFFFF;
     border: none;
@@ -796,49 +884,50 @@
     font-family: 'Nunito', sans-serif;
     font-size: 1rem;
     font-weight: 800;
-    color: #111827;
+    color: #1E1B24;
     cursor: pointer;
     text-align: left;
   }
 
-  .accordion-chevron {
+  .acc-chevron {
     transition: transform 0.22s ease;
-    color: #6B7280;
+    color: #6E6A78;
   }
 
-  .accordion-card.open .accordion-chevron { transform: rotate(180deg); }
+  .acc-card.open .acc-chevron { transform: rotate(180deg); }
 
-  .accordion-body {
+  .acc-body {
     display: none;
-    padding: 2px 18px 18px;
+    padding: 0 18px 18px;
+    border-top: 1px solid #F3F2F6;
   }
 
-  .accordion-card.open .accordion-body { display: block; }
+  .acc-card.open .acc-body { display: block; }
 
   .ed-label {
     display: block;
     font-size: 0.84rem;
     font-weight: 700;
-    color: #374151;
+    color: #5C5866;
     margin: 12px 0 6px;
   }
 
-  .ed-hint {
+  .ed-helper {
     font-size: 0.78rem;
-    color: #6B7280;
-    margin: 5px 0 0;
+    color: #7E7A88;
+    margin: 6px 0 0;
   }
 
   .ed-input, .ed-textarea {
     width: 100%;
-    background: #F4F3F8;
+    background: #F4F3F6;
     border: 1.5px solid transparent;
     border-radius: 12px;
-    padding: 12px 14px;
+    padding: 11px 14px;
     font-family: 'Nunito', sans-serif;
     font-size: 0.94rem;
     font-weight: 600;
-    color: #1F2937;
+    color: #1E1B24;
     outline: none;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
@@ -854,352 +943,402 @@
     line-height: 1.45;
   }
 
-  /* Reason Rows inside Accordion */
-  .reason-item-row {
+  /* Reasons List inside Editor */
+  .reasons-scroll-list {
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+    padding-right: 4px;
+  }
+
+  .reason-row-item {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 8px;
   }
 
-  .reason-num-badge {
-    min-width: 34px;
-    font-size: 0.78rem;
+  .reason-num-pill {
+    font-size: 0.74rem;
     font-weight: 800;
-    color: #6B7280;
+    color: #7E7A88;
+    min-width: 28px;
   }
 
-  /* Photos Editor Grid */
+  /* Photos Grid in Editor (Video 2) */
   .ed-photos-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 8px;
+    gap: 8px;
+    margin-top: 10px;
   }
 
-  .ed-photo-slot {
-    background: #F9F8FC;
-    border: 1px solid #E5E7EB;
-    border-radius: 14px;
-    padding: 8px;
-    text-align: center;
+  .ed-photo-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
 
   .ed-photo-thumb {
+    position: relative;
     width: 100%;
-    height: 82px;
-    border-radius: 8px;
+    aspect-ratio: 1 / 1.05;
+    border-radius: 12px;
     overflow: hidden;
-    margin-bottom: 6px;
-    background: #FFF;
+    border: 1px solid #E2E0E8;
+    background: #F4F3F6;
   }
 
-  .ed-photo-thumb img {
+  .ed-photo-thumb img, .ed-photo-thumb .thumb-art {
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  .ed-mini-btn {
-    width: 100%;
-    background: #FFFFFF;
-    border: 1px solid #D1D5DB;
-    border-radius: 8px;
-    padding: 5px 4px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: #374151;
-    cursor: pointer;
-    margin-bottom: 5px;
     display: block;
   }
 
-  /* Sticky Editor Bottom Bar */
+  .replace-badge {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.94);
+    color: #1E1B24;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .sticker-btn {
+    width: 100%;
+    background: #F4F3F6;
+    border: 1px solid #E4E2EA;
+    border-radius: 10px;
+    padding: 5px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #4A4654;
+    cursor: pointer;
+  }
+
+  /* Editor Bottom Sticky Bar (Video 2: Reset + Purple "Make it live →") */
   .editor-bottom-bar {
     position: fixed;
-    bottom: 0;
     left: 0;
     right: 0;
+    bottom: 0;
+    height: 68px;
     background: #FFFFFF;
-    border-top: 1px solid #ECEAF2;
+    border-top: 1px solid #EAE8EE;
     padding: 10px 16px;
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 12px;
-    z-index: 70;
+    z-index: 60;
   }
 
-  .reset-circle-btn {
-    width: 44px;
-    height: 44px;
+  .btn-reset-circle {
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    background: #F3F4F6;
-    border: none;
-    font-size: 1.15rem;
-    color: #374151;
-    cursor: pointer;
+    background: #F4F3F6;
+    border: 1px solid #E2E0E8;
+    color: #3B3744;
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
   }
 
-  .make-live-btn {
+  .btn-make-live {
     flex: 1;
-    max-width: 390px;
+    height: 46px;
     background: var(--purple-cta);
     color: #FFFFFF;
     border: none;
     border-radius: 14px;
-    padding: 13px 20px;
     font-family: 'Nunito', sans-serif;
-    font-size: 1.02rem;
     font-weight: 800;
+    font-size: 1.02rem;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Floating Heart Reaction */
+  .pop-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.25rem;
+    animation: floatUpHeart 1.2s ease-out forwards;
+    z-index: 80;
+  }
+
+  @keyframes floatUpHeart {
+    0% { opacity: 1; transform: translateY(0) scale(0.75); }
+    100% { opacity: 0; transform: translateY(-80px) scale(1.35); }
   }
 </style>
 </head>
-<body data-look="honey-jar">
+<body data-theme="honey-jar">
+
+  <audio id="bgMusicPlayer" loop></audio>
 
   <!-- =========================================================
-       VIEW 1: LIVE INTERACTIVE JAR (VIDEO 1)
+       1. LIVE PREVIEW VIEW (EXACT VIDEO 1 EXPERIENCE)
        ========================================================= -->
-  <div class="live-view" id="liveView">
-
-    <!-- Visible Watermark Pill -->
-    <div class="watermark-pill" id="watermarkPill" title="Tap to customize and remove watermark">
-      <span class="watermark-brand"><span class="wm-heart">♥</span> TinyCrafts</span>
-      <span class="watermark-sub">Make it yours to remove watermark</span>
+  <div id="liveView">
+    <div class="site-watermark-badge" id="topWatermarkBadge" title="Tap to customize">
+      <span class="wm-heart">♥</span>
+      <span>cutiesjar</span>
+      <span class="wm-sub">• Make it yours to remove watermark</span>
     </div>
 
-    <!-- SCREEN 1: INTRO JAR -->
-    <section class="screen active" id="screen1">
-      <p class="small-handle" id="liveSmallTop" style="display:none;">Handle with love</p>
-      <h1 class="hand-title">
-        <span class="accent-name" id="liveGreeting">Hey you</span>, <span id="liveFirstLine">I filled a jar with reasons I love you</span>
-      </h1>
+    <main class="stage-container">
 
-      <div class="jar-wrap" id="jarScreen1"></div>
+      <!-- SCREEN 1: INTRO JAR -->
+      <section class="screen active" id="screen1">
+        <div class="top-micro-tag" id="liveSmallTop" style="display:none;">Handle with love</div>
+        <h1 class="hand-title" id="liveMainHeading">
+          <span class="accent-name">Hey you,</span> I filled a jar with reasons I love you
+        </h1>
 
-      <p class="body-copy" id="liveUnderJar">Every note in here is true. I checked twice.</p>
-      <button class="crimson-btn" id="openJarBtn">Open the jar</button>
-    </section>
+        <div class="jar-box" id="introJarMount"></div>
 
-    <!-- SCREEN 2: SHAKE THE JAR & 100 REASONS -->
-    <section class="screen" id="screen2">
-      <h1 class="hand-title" id="liveShakeTitle" style="margin-bottom:4px;">Shake the jar</h1>
+        <p class="body-line" id="liveUnderJar">Every note in here is true. I checked twice.</p>
+        <button class="btn-primary-red" id="openJarBtn">Open the jar</button>
+      </section>
 
-      <div class="jar-wrap" id="jarScreen2" style="width:175px; height:210px; margin:2px auto 6px;"></div>
+      <!-- SCREEN 2: SHAKE THE JAR & 100 REASONS -->
+      <section class="screen" id="screen2">
+        <h1 class="hand-title" id="liveShakeHeading" style="margin-bottom:4px;">Shake the jar</h1>
+        <p class="body-line" id="liveUnderShake" style="margin:0 0 6px; font-size:0.9rem;">Shake your phone or tap the jar</p>
 
-      <div class="note-display-area">
-        <div class="ruled-note-card" id="ruledNoteCard" title="Tap for next reason">
-          <div class="ruled-note-top">
-            <h2 class="ruled-note-title" id="liveNoteHeading">Reason #1</h2>
+        <div class="jar-box" id="activeJarMount" style="width:170px; height:210px; margin:0 auto 4px;"></div>
+
+        <div class="progress-badge" id="reasonProgress">1 of 100 notes</div>
+
+        <div class="note-wrapper">
+          <div class="ruled-note-card" id="ruledNoteCard">
+            <div class="ruled-note-title" id="ruledNoteHeader">Reason #1</div>
+            <p class="ruled-note-body" id="ruledNoteBody">You look cute even when you just woke up.</p>
           </div>
-          <div class="ruled-note-bottom">
-            <p class="ruled-note-text" id="liveNoteBody">You look cute even when you just woke up.</p>
+        </div>
+
+        <p class="body-line" id="liveAfterNote" style="margin:2px 0 12px;">Tap again for another one</p>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+          <button class="btn-dashed-shake" id="turnOnShakeBtn">Turn on shake</button>
+          <button class="btn-primary-red" id="nextScreenBtn">Next</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: STUCK NOTE AT THE BOTTOM -->
+      <section class="screen" id="screen3">
+        <h1 class="hand-title" id="liveBottomHeading">Wait, one is stuck at the bottom</h1>
+
+        <div class="jar-box" id="stuckJarMount" style="width:195px; height:235px; margin:4px auto 4px;"></div>
+
+        <p class="body-line" id="liveUnderBottom">Tap the jar to tip it over</p>
+
+        <div class="biggest-letter-card" id="biggestLetterBox" style="display:none;">
+          <h2 class="biggest-letter-heading" id="liveBiggestTitle">The biggest reason</h2>
+          <p class="biggest-letter-text" id="liveBiggestBody"></p>
+        </div>
+
+        <button class="btn-primary-red" id="oneMoreThingBtn" style="display:none;">One more thing</button>
+      </section>
+
+      <!-- SCREEN 4: A FEW FAVOURITE MOMENTS (3 POLAROIDS) -->
+      <section class="screen" id="screen4">
+        <h1 class="hand-title" id="livePhotosHeading">A few favourite moments</h1>
+
+        <div class="polaroids-fan" id="polaroidsFan">
+          <div class="polaroid-item" data-p="0">
+            <span class="polaroid-sticker" id="liveSticker0"></span>
+            <div id="livePhotoSlot0"></div>
+            <div class="polaroid-cap" id="liveCap0">This day</div>
+          </div>
+          <div class="polaroid-item" data-p="1">
+            <span class="polaroid-sticker" id="liveSticker1"></span>
+            <div id="livePhotoSlot1"></div>
+            <div class="polaroid-cap" id="liveCap1">Us, being us</div>
+          </div>
+          <div class="polaroid-item" data-p="2">
+            <span class="polaroid-sticker" id="liveSticker2"></span>
+            <div id="livePhotoSlot2"></div>
+            <div class="polaroid-cap" id="liveCap2">My favourite</div>
           </div>
         </div>
-      </div>
 
-      <p class="body-copy" id="liveAfterNote" style="margin:4px 0 12px; font-size:0.96rem;">Tap again for another one</p>
+        <p class="body-line" id="liveLineUnderPhotos">Some days are just too good to forget.</p>
+        <button class="btn-primary-red" id="keepGoingBtn">Keep going</button>
+      </section>
 
-      <div style="display:flex; flex-direction:column; align-items:center; gap:12px; width:100%;">
-        <button class="dashed-btn" id="turnOnShakeBtn">Turn on shake</button>
-        <button class="crimson-btn" id="nextReasonBtn" style="min-width:150px;">Next</button>
-        <button id="skipToBottomBtn" style="background:none; border:none; color:var(--ink-soft); font-weight:700; font-size:0.85rem; cursor:pointer; text-decoration:underline; margin-top:2px;">
-          Check the bottom of the jar →
-        </button>
-      </div>
-    </section>
+      <!-- SCREEN 5: FINALE ("AND I'M STILL COUNTING") -->
+      <section class="screen" id="screen5">
+        <div id="finaleJarMount" style="margin-bottom:4px;"></div>
 
-    <!-- SCREEN 3: STUCK AT THE BOTTOM -->
-    <section class="screen" id="screen3">
-      <h1 class="hand-title" id="liveBottomTitle">Wait, one is stuck at the bottom</h1>
+        <h1 class="hand-title" id="liveEndBig" style="margin-bottom:6px;">And I'm still counting</h1>
+        <p class="body-line" id="liveEndSub" style="margin:0 0 12px;">The jar is never really empty. I keep adding more.</p>
 
-      <div class="jar-wrap" id="jarScreen3" style="width:195px; height:232px;"></div>
+        <div style="font-weight:700; color:var(--ink-muted); font-size:1rem;" id="liveBeforeSig">Yours,</div>
+        <div class="hand-title" id="liveSignedBy" style="color:var(--primary); font-size:2.1rem; margin:0 0 16px;">Me</div>
 
-      <p class="body-copy" id="liveUnderBottom">Tap the jar to tip it over</p>
-
-      <div class="biggest-letter-card" id="biggestLetterCard" style="display:none;">
-        <h2 class="biggest-letter-heading" id="liveBiggestTop">The biggest reason</h2>
-        <p class="biggest-letter-body" id="liveBiggestBody"></p>
-      </div>
-
-      <button class="crimson-btn" id="oneMoreThingBtn" style="display:none;">One more thing</button>
-    </section>
-
-    <!-- SCREEN 4: POLAROIDS -->
-    <section class="screen" id="screen4">
-      <h1 class="hand-title" id="livePhotosTitle">A few favourite moments</h1>
-
-      <div class="polaroids-wrap">
-        <div class="polaroid-item" data-slot="0">
-          <div id="livePhotoSlot0"></div>
-          <div class="polaroid-cap" id="liveCap0">This day</div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+          <a class="btn-wa-green" id="liveWaBtn" href="#" target="_blank" rel="noopener" style="display:none;">Send one back</a>
+          <button class="btn-outline-red" id="shakeAgainBtn">Shake it again</button>
         </div>
-        <div class="polaroid-item" data-slot="1">
-          <div id="livePhotoSlot1"></div>
-          <div class="polaroid-cap" id="liveCap1">Us, being us</div>
-        </div>
-        <div class="polaroid-item" data-slot="2">
-          <div id="livePhotoSlot2"></div>
-          <div class="polaroid-cap" id="liveCap2">My favourite</div>
-        </div>
-      </div>
+      </section>
 
-      <p class="body-copy" id="liveLineUnderPhotos">Some days are just too good to forget.</p>
-      <button class="crimson-btn" id="keepGoingBtn">Keep going</button>
-    </section>
+    </main>
 
-    <!-- SCREEN 5: FINALE -->
-    <section class="screen" id="screen5">
-      <div id="jarScreen5" style="width:230px; height:215px; margin:0 auto 6px;"></div>
-
-      <h1 class="hand-title" id="liveEndBigLine" style="margin-bottom:4px;">And I'm still counting</h1>
-      <p class="body-copy" id="liveEndUnderIt" style="margin-bottom:10px;">The jar is never really empty. I keep adding more.</p>
-
-      <p style="font-weight:700; color:var(--ink-soft); margin:4px 0 0;" id="liveBeforeSig">Yours,</p>
-      <p class="hand-title" id="liveSignedBy" style="color:var(--crimson); font-size:2.1rem; margin:0 0 18px;">Me</p>
-
-      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
-        <a class="crimson-btn" id="liveWaBtn" href="#" target="_blank" rel="noopener" style="display:none;">Send one back</a>
-        <button class="dashed-btn" id="shakeItAgainBtn">Shake it again</button>
-      </div>
-    </section>
-
-    <!-- Floating Sound Button -->
-    <button class="sound-fab" id="soundToggleBtn" aria-label="Toggle sound">
-      <svg id="iconSoundOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sound Toggle Button (Bottom Right above Bar) -->
+    <button class="sound-fab" id="soundToggleBtn" title="Toggle sound" aria-label="Toggle sound">
+      <svg id="iconSpeakerOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
       </svg>
-      <svg id="iconSoundOff" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <svg id="iconSpeakerOff" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
       </svg>
     </button>
 
-    <!-- Bottom Bar with ONLY "Make it yours" -->
-    <div class="bottom-cta-bar">
-      <button class="make-yours-btn" id="makeItYoursBtn">Make it yours</button>
+    <!-- Subtle pill shown only when viewing a shared #data= link -->
+    <button class="subtle-customize-pill" id="sharedMakeYoursPill">✎ Make your own</button>
+
+    <!-- Bottom Bar from Video 1 (ONLY "Make it yours") -->
+    <div class="live-bottom-bar">
+      <button class="btn-make-yours" id="openEditorBtn">Make it yours</button>
     </div>
   </div>
 
-  <!-- =========================================================
-       SHAREABLE LINK POPUP MODAL (WHEN CLICKING "Make it live")
-       ========================================================= -->
+  <!-- "Your jar is live!" Share Modal -->
   <div class="share-modal-backdrop" id="shareModalBackdrop">
     <div class="share-modal-card">
-      <h2 class="share-modal-title">Your jar is live! 🎉</h2>
-      <p class="share-modal-desc">Your original site remains untouched. Copy this unique link and send it to your special person:</p>
+      <div style="font-size:2.1rem; margin-bottom:4px;">🎉</div>
+      <h2 class="hand-title" style="font-size:2rem; margin:0 0 4px;">Your jar is live!</h2>
+      <p style="font-size:0.88rem; color:#6F5B50; margin:0; line-height:1.4;">
+        Your changes are active right behind this card. Copy the link below to send this exact jar to them:
+      </p>
 
       <div class="share-link-box">
         <input class="share-link-input" id="shareUrlInput" type="text" readonly />
-        <button class="copy-link-btn" id="copyShareUrlBtn">Copy link</button>
+        <button class="btn-copy-link" id="copyShareUrlBtn">Copy link</button>
       </div>
 
-      <div class="share-actions-row">
-        <a class="wa-share-direct" id="shareDirectWaBtn" href="#" target="_blank" rel="noopener">
+      <p id="hostWarningNote" style="display:none; font-size:0.75rem; color:#B86B14; background:#FFF8D8; padding:7px 10px; border-radius:10px; margin:0 0 12px; font-weight:700;">
+        Tip: Once you host this index.html on GitHub Pages, Netlify, or Vercel, this link will work on any phone!
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <a class="btn-wa-green" id="shareDirectWaBtn" href="#" target="_blank" rel="noopener" style="justify-content:center;">
           Share on WhatsApp
         </a>
-        <button class="close-share-btn" id="closeShareModalBtn">Preview my live jar</button>
+        <button class="btn-outline-red" id="closeShareModalBtn" style="width:100%;">Preview my live jar</button>
       </div>
-
-      <p class="host-note" id="hostWarningNote" style="display:none;">
-        Tip: Once you host this file on Vercel / GitHub Pages / Netlify, this link will open your exact customized jar on any phone!
-      </p>
     </div>
   </div>
 
   <!-- =========================================================
-       VIEW 2: "MAKE IT YOURS" EDITOR (MATCHING VIDEO 2)
+       2. "MAKE IT YOURS" EDITOR VIEW (EXACT VIDEO 2 EXPERIENCE)
        ========================================================= -->
-  <div class="editor-view" id="editorView">
-    <header class="editor-header">
-      <div class="editor-header-left">
-        <button class="editor-back-arrow" id="editorBackBtn" aria-label="Back to preview">←</button>
-        <span>Reasons I Love Yo...</span>
-      </div>
-      <div class="saved-badge">✓ Saved on this device</div>
+  <div id="editorView">
+    <header class="editor-topbar">
+      <button class="editor-back-title" id="editorBackBtn">
+        <span>←</span>
+        <span>Reasons I Love You</span>
+      </button>
+      <div class="saved-badge" id="savedStatusBadge">✓ Saved on this device</div>
     </header>
 
-    <div class="editor-container">
-      <!-- Mini Live Phone Preview -->
-      <div class="phone-preview-shell">
-        <div class="phone-preview-title">
-          <span id="miniGreeting">Hey you</span>, <span id="miniFirstLine" style="color:var(--ink-dark);">I filled a jar with reasons I love you</span>
+    <div class="editor-body">
+      <!-- Live Mini Phone Preview Frame -->
+      <div class="phone-preview-wrap">
+        <div class="mini-phone-frame">
+          <div style="font-size:0.55rem; color:var(--ink-muted); font-weight:700;" id="miniTopTag">Handle with love</div>
+          <div class="mini-phone-title" id="miniTitle"><span>Hey you,</span> I filled a jar with reasons I love you</div>
+          <div id="miniJarPreview" style="width:92px; height:112px;"></div>
+          <p class="mini-phone-sub" id="miniSub">Every note in here is true. I checked twice.</p>
+          <div class="mini-phone-btn" id="miniBtn">Open the jar</div>
         </div>
-        <div id="miniJarPreview" style="width:82px; height:96px; margin:0 auto;"></div>
-        <div class="phone-preview-btn" id="miniOpenBtn">Open the jar</div>
       </div>
 
       <!-- Pick a look -->
-      <div class="section-heading">Pick a look</div>
+      <h3 class="section-heading">Pick a look</h3>
       <div class="look-grid" id="lookGrid">
         <div class="look-card selected" data-look="honey-jar">
           <div class="look-check">✓</div>
-          <div class="look-swatch" style="background:#FFFDF5;">
-            <div style="width:24px;height:4px;background:#B42318;margin:12px 0 4px 8px;border-radius:2px;"></div>
-            <div style="width:18px;height:4px;background:#3B281E;margin:0 0 0 8px;border-radius:2px;"></div>
-            <div class="look-swatch-blob" style="background:#B42318;"></div>
+          <div class="look-swatch-box" style="background:#FFFDF3;">
+            <div class="look-line" style="background:#A62626;"></div>
+            <div class="look-line" style="background:#3B2820; width:52%;"></div>
+            <div class="look-blob" style="background:#A62626;"></div>
           </div>
           <div class="look-name">Honey Jar</div>
         </div>
 
         <div class="look-card" data-look="cotton-candy">
           <div class="look-check">✓</div>
-          <div class="look-swatch" style="background:#FFF6FA;">
-            <div style="width:24px;height:4px;background:#BE185D;margin:12px 0 4px 8px;border-radius:2px;"></div>
-            <div style="width:18px;height:4px;background:#432838;margin:0 0 0 8px;border-radius:2px;"></div>
-            <div class="look-swatch-blob" style="background:#BE185D;"></div>
+          <div class="look-swatch-box" style="background:#FFF6FA;">
+            <div class="look-line" style="background:#B8296B;"></div>
+            <div class="look-line" style="background:#432434; width:52%;"></div>
+            <div class="look-blob" style="background:#B8296B;"></div>
           </div>
           <div class="look-name">Cotton Candy</div>
         </div>
 
         <div class="look-card" data-look="mint-tin">
           <div class="look-check">✓</div>
-          <div class="look-swatch" style="background:#F4FBF8;">
-            <div style="width:24px;height:4px;background:#0F766E;margin:12px 0 4px 8px;border-radius:2px;"></div>
-            <div style="width:18px;height:4px;background:#1F3A30;margin:0 0 0 8px;border-radius:2px;"></div>
-            <div class="look-swatch-blob" style="background:#0F766E;"></div>
+          <div class="look-swatch-box" style="background:#F4FBF8;">
+            <div class="look-line" style="background:#1F7A5A;"></div>
+            <div class="look-line" style="background:#223B31; width:52%;"></div>
+            <div class="look-blob" style="background:#1F7A5A;"></div>
           </div>
           <div class="look-name">Mint Tin</div>
         </div>
 
         <div class="look-card" data-look="lemonade">
           <div class="look-check">✓</div>
-          <div class="look-swatch" style="background:#FFFDF0;">
-            <div style="width:24px;height:4px;background:#B45309;margin:12px 0 4px 8px;border-radius:2px;"></div>
-            <div style="width:18px;height:4px;background:#3D3518;margin:0 0 0 8px;border-radius:2px;"></div>
-            <div class="look-swatch-blob" style="background:#B45309;"></div>
+          <div class="look-swatch-box" style="background:#FFFDF0;">
+            <div class="look-line" style="background:#B86B14;"></div>
+            <div class="look-line" style="background:#3E361B; width:52%;"></div>
+            <div class="look-blob" style="background:#B86B14;"></div>
           </div>
           <div class="look-name">Lemonade</div>
         </div>
       </div>
 
-      <!-- 1. Who is it for? (Open by default) -->
-      <div class="accordion-card open">
-        <button class="accordion-header" type="button">
+      <!-- 1. Who is it for? -->
+      <div class="acc-card open">
+        <button class="acc-header" type="button">
           <span>Who is it for?</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
+        <div class="acc-body">
           <label class="ed-label">Their name</label>
           <input class="ed-input" id="edTheirName" placeholder="e.g. Cutie" />
-          <p class="ed-hint">Starts the first page. Leave it blank and it says 'Hey you'.</p>
+          <p class="ed-helper">Starts the first page. Leave it blank and it says "Hey you".</p>
         </div>
       </div>
 
       <!-- 2. First page -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
+      <div class="acc-card">
+        <button class="acc-header" type="button">
           <span>First page</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
+        <div class="acc-body">
           <label class="ed-label">First line</label>
           <input class="ed-input" id="edFirstLine" />
-          <p class="ed-hint">Comes right after their name.</p>
+          <p class="ed-helper">Comes right after their name.</p>
 
           <label class="ed-label">Words on the jar</label>
           <input class="ed-input" id="edJarWords" />
@@ -1207,12 +1346,12 @@
       </div>
 
       <!-- 3. The jar (first page) -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
+      <div class="acc-card">
+        <button class="acc-header" type="button">
           <span>The jar (first page)</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
+        <div class="acc-body">
           <label class="ed-label">Small line on top</label>
           <input class="ed-input" id="edSmallTop" />
 
@@ -1227,26 +1366,26 @@
         </div>
       </div>
 
-      <!-- 4. The reasons (All 100 editable) -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
-          <span>The reasons (100 notes)</span>
-          <span class="accordion-chevron">⌄</span>
+      <!-- 4. The reasons (100 Reasons!) -->
+      <div class="acc-card">
+        <button class="acc-header" type="button">
+          <span>The reasons (<span id="edReasonCount">100</span> in jar)</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
-          <label class="ed-label">Reasons in the jar</label>
-          <p class="ed-hint" style="margin-bottom:10px;">All 100 reasons are preloaded below. Edit any line you want!</p>
-          <div id="edReasonsContainer" style="max-height:340px; overflow-y:auto; padding-right:4px;"></div>
+        <div class="acc-body">
+          <p class="ed-helper" style="margin-top:10px;">100 notes pre-loaded in the jar. Tap any line below to customize it.</p>
+          <div class="reasons-scroll-list" id="edReasonsList"></div>
+          <button type="button" id="edAddReasonBtn" style="margin-top:10px; background:#F4F3F6; border:1px dashed #B8B3C4; border-radius:10px; padding:8px 14px; font-weight:700; cursor:pointer; width:100%;">+ Add another reason</button>
         </div>
       </div>
 
       <!-- 5. Shake the jar -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
+      <div class="acc-card">
+        <button class="acc-header" type="button">
           <span>Shake the jar</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
+        <div class="acc-body">
           <label class="ed-label">Title</label>
           <input class="ed-input" id="edShakeTitle" />
 
@@ -1268,25 +1407,25 @@
       </div>
 
       <!-- 6. The biggest reason -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
+      <div class="acc-card">
+        <button class="acc-header" type="button">
           <span>The biggest reason</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
+        <div class="acc-body">
           <label class="ed-label">Your letter</label>
           <textarea class="ed-textarea" id="edBiggestLetter"></textarea>
-          <p class="ed-hint">Rolls out when they tip the jar over.</p>
+          <p class="ed-helper">Rolls out when they tip the jar over.</p>
         </div>
       </div>
 
       <!-- 7. The one at the bottom -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
+      <div class="acc-card">
+        <button class="acc-header" type="button">
           <span>The one at the bottom</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
+        <div class="acc-body">
           <label class="ed-label">Title</label>
           <input class="ed-input" id="edBottomTitle" />
 
@@ -1302,40 +1441,73 @@
       </div>
 
       <!-- 8. Photos -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
+      <div class="acc-card">
+        <button class="acc-header" type="button">
           <span>Photos</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
-          <label class="ed-label">Photos</label>
-          <p class="ed-hint">Up to 3. Tap Replace to swap in your own.</p>
-          <div class="ed-photos-grid" id="edPhotosGrid"></div>
+        <div class="acc-body">
+          <p class="ed-helper" style="margin-top:10px;">Up to 3. Tap Replace to swap in your own photo.</p>
+          <div class="ed-photos-grid">
+            <div class="ed-photo-col">
+              <div class="ed-photo-thumb">
+                <div id="edThumb0"></div>
+                <label class="replace-badge">📷 Replace<input type="file" accept="image/*" hidden onchange="handleReplacePhoto(0, this)"></label>
+              </div>
+              <button type="button" class="sticker-btn" onclick="cycleSticker(0)">😊 Sticker</button>
+              <input class="ed-input" id="edCap0" style="padding:7px 9px; font-size:0.82rem;" />
+            </div>
+
+            <div class="ed-photo-col">
+              <div class="ed-photo-thumb">
+                <div id="edThumb1"></div>
+                <label class="replace-badge">📷 Replace<input type="file" accept="image/*" hidden onchange="handleReplacePhoto(1, this)"></label>
+              </div>
+              <button type="button" class="sticker-btn" onclick="cycleSticker(1)">😊 Sticker</button>
+              <input class="ed-input" id="edCap1" style="padding:7px 9px; font-size:0.82rem;" />
+            </div>
+
+            <div class="ed-photo-col">
+              <div class="ed-photo-thumb">
+                <div id="edThumb2"></div>
+                <label class="replace-badge">📷 Replace<input type="file" accept="image/*" hidden onchange="handleReplacePhoto(2, this)"></label>
+              </div>
+              <button type="button" class="sticker-btn" onclick="cycleSticker(2)">😊 Sticker</button>
+              <input class="ed-input" id="edCap2" style="padding:7px 9px; font-size:0.82rem;" />
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- 9. Music -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
+      <div class="acc-card">
+        <button class="acc-header" type="button">
           <span>Music</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
-          <label class="ed-label" id="edMusicStatus">No music — Your invite plays a gentle chime</label>
-          <label class="ed-mini-btn" style="padding:10px; text-align:center; font-size:0.85rem; margin-top:8px;">
-            ↑ Upload your song (MP3, up to 3 MB)
-            <input type="file" accept="audio/mpeg,audio/mp3" id="edMusicInput" hidden />
+        <div class="acc-body">
+          <div style="display:flex; align-items:center; gap:10px; margin-top:12px;">
+            <span style="font-size:1.3rem;">🎵</span>
+            <div>
+              <div style="font-weight:800; font-size:0.92rem;" id="edMusicStatus">No music</div>
+              <div style="font-size:0.78rem; color:#7E7A88;">Your invite plays gentle chimes</div>
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; background:#F4F3F6; border:1px solid #DFDDE6; border-radius:12px; padding:11px; font-weight:800; font-size:0.9rem; cursor:pointer;">
+            <span>⬆ Upload your song</span>
+            <input type="file" accept="audio/mpeg,audio/mp3" hidden id="edMusicInput" />
           </label>
+          <p class="ed-helper">Add a song if you like. It plays from the first tap. MP3, up to 3 MB.</p>
         </div>
       </div>
 
       <!-- 10. Our photos -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
+      <div class="acc-card">
+        <button class="acc-header" type="button">
           <span>Our photos</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
+        <div class="acc-body">
           <label class="ed-label">Title</label>
           <input class="ed-input" id="edPhotosTitle" />
 
@@ -1348,28 +1520,28 @@
       </div>
 
       <!-- 11. From you -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
+      <div class="acc-card">
+        <button class="acc-header" type="button">
           <span>From you</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
+        <div class="acc-body">
           <label class="ed-label">Signed by</label>
           <input class="ed-input" id="edSignedBy" />
 
           <label class="ed-label">Your WhatsApp number</label>
           <input class="ed-input" id="edWaNumber" placeholder="e.g. 98765 43210" />
-          <p class="ed-hint">So they can send a reason back. Leave it blank to hide the button.</p>
+          <p class="ed-helper">So they can send a reason back. Leave it blank to hide the button.</p>
         </div>
       </div>
 
       <!-- 12. The end -->
-      <div class="accordion-card">
-        <button class="accordion-header" type="button">
+      <div class="acc-card">
+        <button class="acc-header" type="button">
           <span>The end</span>
-          <span class="accordion-chevron">⌄</span>
+          <span class="acc-chevron">⌄</span>
         </button>
-        <div class="accordion-body">
+        <div class="acc-body">
           <label class="ed-label">Big line</label>
           <input class="ed-input" id="edEndBigLine" />
 
@@ -1391,18 +1563,16 @@
       </div>
     </div>
 
-    <!-- Sticky Editor Bottom Bar -->
+    <!-- Sticky Bottom Bar in Editor (Video 2: Reset + Purple "Make it live →") -->
     <div class="editor-bottom-bar">
-      <button class="reset-circle-btn" id="resetAllBtn" title="Reset to default">↺</button>
-      <button class="make-live-btn" id="makeItLiveBtn">Make it live →</button>
+      <button class="btn-reset-circle" id="editorResetBtn" title="Reset to default">↺</button>
+      <button class="btn-make-live" id="makeItLiveBtn">Make it live →</button>
     </div>
   </div>
 
-  <audio id="customMusicPlayer" loop></audio>
-
 <script>
   /* =========================================================
-     100 REASONS DATA
+     100 PRE-LOADED REASONS IN THE JAR
      ========================================================= */
   const REASONS_100 = [
     "You look cute even when you just woke up.",
@@ -1412,7 +1582,7 @@
     "You laugh at my jokes, even the bad ones.",
     "You never let me go to bed sad.",
     "You are my favourite notification.",
-    "The way your eyes crinkle when you genuinely smile.",
+    "The way your eyes crinkle when you genuinely laugh.",
     "How safe and calm I feel the second I'm around you.",
     "The random songs you get stuck in your head all day.",
     "How you always remember the tiny details I mention in passing.",
@@ -1423,29 +1593,26 @@
     "How fiercely you care about the people you love.",
     "The little happy dance you do when food arrives.",
     "How you listen to understand, not just to reply.",
-    "Your terrible puns that somehow always make me grin.",
     "The way you scrunch your nose when you're concentrating.",
     "Your curiosity about how the world works.",
     "The comfort of sitting in complete silence together.",
     "How you celebrate my smallest wins like huge victories.",
-    "The way your face lights up when you see a cute animal.",
+    "The way your face lights up when you see a cute dog or cat.",
     "Your honesty, even when it's hard.",
     "How you make me want to be a kinder, better person.",
     "The way you say my name.",
     "Our late-night conversations that stretch past 2 AM.",
     "How you always share the last bite with me.",
-    "Your sense of style and how you pull off anything.",
+    "Your effortless sense of style.",
     "The way you check in just to make sure I got home safe.",
     "How you can read my mood from a single look.",
     "Your contagious excitement when you're passionate about something.",
-    "The softest hugs that instantly melt away a bad day.",
     "How we have our own language of inside jokes.",
-    "Your kindness to strangers when nobody is watching.",
+    "Your quiet kindness to strangers when nobody is watching.",
     "The way you tuck your hair back.",
     "How grounded you keep me when life feels chaotic.",
     "Your willingness to try new things with me.",
     "The sound of your laugh in a crowded room.",
-    "How you remember how I take my tea and coffee.",
     "Your determination when you set your mind to a goal.",
     "The way you apologize sincerely when you're wrong.",
     "How every playlist reminds me of a moment with you.",
@@ -1459,16 +1626,16 @@
     "The little notes, texts, and memes you send mid-day.",
     "How naturally you fit into my life.",
     "Your storytelling, complete with dramatic sound effects.",
-    "The way you look in oversized sweaters.",
+    "The way you look in oversized hoodies and sweaters.",
     "How you never judge me for my weirdest habits.",
     "Your protective instinct over the people you care for.",
     "The peaceful look on your face when you're asleep.",
     "How we can laugh until our stomachs hurt over nothing.",
     "Your thoughtfulness on birthdays and ordinary Tuesdays alike.",
     "The way you hype me up before something nerve-wracking.",
-    "How you turn bad days around with one text.",
+    "How you turn bad days around with one single text.",
     "Your loyalty—I never have to doubt where I stand with you.",
-    "The way you hum while doing little tasks.",
+    "The way you hum softly while doing little tasks.",
     "How easy it is to be 100% myself with you.",
     "Your appreciation for the simple things in life.",
     "The sparkle in your eyes when you're up to something.",
@@ -1479,33 +1646,39 @@
     "Your weird, wonderful midnight snack cravings.",
     "The way you make any place feel like home.",
     "How genuinely happy you are for other people's success.",
-    "Your soothing voice when I'm anxious.",
+    "Your soothing voice when I'm feeling anxious.",
     "The way you remember our favorite songs.",
     "How you never take yourself too seriously.",
     "Your creativity and the unique way you see things.",
-    "The warmth of your smile across a room.",
+    "The warmth of your smile across a crowded room.",
     "How you always save me a spot next to you.",
     "Your willingness to talk things through calmly.",
     "The little forehead kisses that say everything.",
     "How you make me feel chosen every single day.",
-    "Your sense of wonder on road trips and walks.",
+    "Your sense of wonder on road trips and evening walks.",
     "The way you tease me just enough to make me laugh.",
     "How deeply you feel and care.",
     "Your integrity—you always do the right thing.",
     "The comfort of leaning my head on your shoulder.",
     "How you remember stories I told you months ago.",
     "Your playful side that comes out when you're relaxed.",
-    "The way you look at the menu like it's a tough exam.",
+    "The way you look at a restaurant menu like it's a tough exam.",
     "How you support my dreams without hesitation.",
     "Your grace under pressure.",
     "The way time flies whenever we're together.",
     "How you make me feel understood without saying a word.",
-    "Your little reactions when you get a surprise.",
+    "Your priceless reactions when you get a little surprise.",
     "The way you brighten every room you walk into.",
     "How you never give up on us.",
     "Your authenticity in a world full of pretense.",
-    "Because out of everyone in the world, my favorite place to be is right next to you."
+    "The way you hold my gaze.",
+    "How loving you feels effortless and natural.",
+    "Every memory we've built so far—and all the ones ahead.",
+    "Because out of everyone in the world, my favourite place to be is right next to you."
   ];
+
+  const NOTE_BG_CYCLE = ["var(--card-mint)", "var(--card-cream)", "var(--card-pink)"];
+  const STICKER_CHOICES = ["", "💛", "✨", "🐾", "🥰", "🌸"];
 
   const DEFAULT_CONFIG = {
     look: "honey-jar",
@@ -1539,23 +1712,22 @@
     endBigLine: "And I'm still counting",
     endUnderIt: "The jar is never really empty. I keep adding more.",
     beforeSig: "Yours,",
-    waMsg: "I read every note in the jar 🥺 Here is one back:",
+    waMsg: "I read every note in the jar! Here is one back:",
     waBtnText: "Send one back",
     replayBtnText: "Shake it again",
-    musicData: null
+    musicData: null,
+    musicName: ""
   };
 
-  // Live config stays on DEFAULT_CONFIG unless opened via a shared link
   let config = structuredClone(DEFAULT_CONFIG);
   let draftConfig = structuredClone(DEFAULT_CONFIG);
+  let currentScreen = 1;
   let noteIndex = 0;
-  let soundOn = true;
+  let soundEnabled = true;
   let audioCtx = null;
 
-  const NOTE_PASTELS = ["var(--card-mint)", "var(--card-cream)", "var(--card-pink)", "var(--card-lavender)"];
-
   /* =========================================================
-     URL HASH ENCODING / DECODING & SHORT CLOUD LINK GENERATOR
+     URL HASH ENCODING / DECODING (#jar=...) FOR UNIQUE LINKS
      ========================================================= */
   function encodePayloadToBase64Url(obj) {
     const json = JSON.stringify(obj);
@@ -1590,6 +1762,7 @@
   ];
 
   function buildShareablePayload(sourceConfig = draftConfig) {
+    // Compact positional array + sparse custom reason overrides (only modified indices)
     const vals = COMPACT_KEYS.map((key) => {
       if (key === "look") {
         const idx = LOOK_CODES.indexOf(sourceConfig.look);
@@ -1648,91 +1821,14 @@
     return out;
   }
 
-  // Stores payload in free CORS-enabled JSON store to produce a super short #b= or #p= URL
-  async function generateShortShareUrl(sourceConfig = draftConfig) {
+  function generateShareUrl(sourceConfig = draftConfig) {
+    const encoded = encodePayloadToBase64Url(buildShareablePayload(sourceConfig));
     const baseUrl = window.location.href.split("#")[0];
-    const payload = buildShareablePayload(sourceConfig);
-    const jsonString = JSON.stringify(payload);
-
-    // 1. Try jsonblob.com (returns short ID in Location header)
-    try {
-      const res = await fetch("https://jsonblob.com/api/jsonBlob", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: jsonString
-      });
-      if (res.ok) {
-        const loc = res.headers.get("Location") || res.headers.get("location") || "";
-        const idMatch = loc.match(/\/([a-zA-Z0-9_-]+)$/);
-        if (idMatch && idMatch[1]) {
-          return `${baseUrl}#b=${idMatch[1]}`;
-        }
-      }
-    } catch (e) {}
-
-    // 2. Fallback: dpaste.org raw snippet (returns short 7-char ID)
-    try {
-      const form = new URLSearchParams();
-      form.append("content", jsonString);
-      form.append("syntax", "json");
-      form.append("expiry_days", "365");
-      const res = await fetch("https://dpaste.org/api/", {
-        method: "POST",
-        body: form
-      });
-      if (res.ok) {
-        const rawUrl = (await res.text()).trim();
-        const idMatch = rawUrl.match(/dpaste\.org\/([a-zA-Z0-9]+)/);
-        if (idMatch && idMatch[1]) {
-          return `${baseUrl}#p=${idMatch[1]}`;
-        }
-      }
-    } catch (e) {}
-
-    // 3. Offline fallback: compact inline hash
-    const encoded = encodePayloadToBase64Url(payload);
     return `${baseUrl}#jar=${encoded}`;
   }
 
-  async function loadFromUrlHashIfPresent() {
+  function loadFromUrlHashIfPresent() {
     const hash = window.location.hash || "";
-
-    // Short link via jsonblob (#b=...)
-    const blobMatch = hash.match(/^#b=([a-zA-Z0-9_-]+)$/);
-    if (blobMatch) {
-      try {
-        const res = await fetch(`https://jsonblob.com/api/jsonBlob/${blobMatch[1]}`, {
-          headers: { "Accept": "application/json" }
-        });
-        if (res.ok) {
-          const parsed = await res.json();
-          const expanded = expandCompactPayload(parsed);
-          config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
-          document.body.classList.add("shared-gift-mode");
-          return true;
-        }
-      } catch (e) {}
-    }
-
-    // Short link via dpaste (#p=...)
-    const pasteMatch = hash.match(/^#p=([a-zA-Z0-9]+)$/);
-    if (pasteMatch) {
-      try {
-        const res = await fetch(`https://dpaste.org/${pasteMatch[1]}/raw`);
-        if (res.ok) {
-          const parsed = await res.json();
-          const expanded = expandCompactPayload(parsed);
-          config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
-          document.body.classList.add("shared-gift-mode");
-          return true;
-        }
-      } catch (e) {}
-    }
-
-    // Inline fallback (#jar=... or #data=...)
     const match = hash.match(/^#(?:jar|data)=(.+)$/);
     if (!match) {
       config = structuredClone(DEFAULT_CONFIG);
@@ -1752,8 +1848,8 @@
     }
   }
 
-  // Compress uploaded images cleanly
-  function compressImageToDataUrl(file, maxDim = 320, quality = 0.72) {
+  // Compress uploaded images tightly so links stay short
+  function compressImageToDataUrl(file, maxDim = 160, quality = 0.58) {
     return new Promise((resolve) => {
       const reader = new FileReader();
       reader.onload = () => {
@@ -1774,235 +1870,282 @@
   }
 
   /* =========================================================
-     HAND-DRAWN SVG ILLUSTRATIONS (JAR, ENVELOPES, CAT POLAROIDS)
+     SVG ILLUSTRATIONS (EXACT MATCH TO VIDEO 1)
      ========================================================= */
-  function escapeXml(s) {
+  function escapeHtml(s) {
     return String(s || "").replace(/[<>&'"]/g, c => ({
       '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
     }[c]));
   }
 
-  function renderJarSVG(withLabel = true, isOpen = false, isTipped = false) {
-    const labelMarkup = withLabel ? `
-      <g transform="translate(56, 118)">
-        <rect width="118" height="58" rx="6" fill="#FFFFFF" stroke="#3B281E" stroke-width="2.6"/>
-        <text x="59" y="26" font-family="'Caveat', cursive" font-size="18" font-weight="700" fill="#3B281E" text-anchor="middle">${escapeXml(config.jarWords.split(" ").slice(0, 2).join(" ") || "Reasons")}</text>
-        <text x="59" y="46" font-family="'Caveat', cursive" font-size="18" font-weight="700" fill="#3B281E" text-anchor="middle">${escapeXml(config.jarWords.split(" ").slice(2).join(" ") || "I love you")}</text>
-      </g>
-    ` : "";
+  function renderJarSVG(options = {}) {
+    const { open = false, tipped = false, showLabel = true, mini = false } = options;
+    const words = config.jarWords || "Reasons I love you";
+    const lines = words.length > 14
+      ? [words.slice(0, Math.ceil(words.length / 2)).trim(), words.slice(Math.ceil(words.length / 2)).trim()]
+      : [words, ""];
 
     return `
-      <svg class="jar-svg ${isOpen ? 'jar-open' : ''} ${isTipped ? 'jar-tipped' : ''}" viewBox="0 0 230 270" fill="none">
-        <!-- Jar Glass Outline -->
-        <path d="M66 56 H164 L172 72 C186 80 192 94 192 112 V222 C192 246 176 258 152 258 H78 C54 258 38 246 38 222 V112 C38 94 44 80 58 72 L66 56 Z"
-              fill="var(--glass-fill)" stroke="#3B281E" stroke-width="3.6" stroke-linejoin="round"/>
-        <rect x="62" y="47" width="106" height="10" rx="5" fill="#EBF8FA" stroke="#3B281E" stroke-width="3"/>
+      <svg class="jar-svg ${open ? 'jar-opened' : ''} ${tipped ? 'jar-tipped-anim' : ''}" viewBox="0 0 220 265" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft Floor Shadow -->
+        <ellipse cx="110" cy="252" rx="70" ry="8" fill="rgba(59, 40, 32, 0.1)"/>
 
-        <!-- Cute Envelopes inside -->
-        <g transform="translate(52, 198) rotate(-12)">
-          <rect width="46" height="32" rx="4" fill="#FFFDF7" stroke="#3B281E" stroke-width="2.2"/>
-          <path d="M2 3 L23 18 L44 3" stroke="#3B281E" stroke-width="2"/>
-          <text x="23" y="27" font-size="11" text-anchor="middle" fill="#B42318">♥</text>
-        </g>
-        <g transform="translate(132, 194) rotate(14)">
-          <rect width="46" height="32" rx="4" fill="#FFFDF7" stroke="#3B281E" stroke-width="2.2"/>
-          <path d="M2 3 L23 18 L44 3" stroke="#3B281E" stroke-width="2"/>
-          <text x="23" y="27" font-size="11" text-anchor="middle" fill="#B42318">♥</text>
-        </g>
-        <g transform="translate(92, 206) rotate(4)">
-          <rect width="46" height="32" rx="4" fill="#FFFDF7" stroke="#3B281E" stroke-width="2.2"/>
-          <path d="M2 3 L23 18 L44 3" stroke="#3B281E" stroke-width="2"/>
-          <text x="23" y="27" font-size="11" text-anchor="middle" fill="#B42318">♥</text>
-        </g>
-        ${!withLabel ? `
-          <g transform="translate(64, 152) rotate(10)">
-            <rect width="45" height="31" rx="4" fill="#FFFDF7" stroke="#3B281E" stroke-width="2.2"/>
-            <path d="M2 3 L22.5 17 L43 3" stroke="#3B281E" stroke-width="2"/>
-            <text x="22.5" y="26" font-size="11" text-anchor="middle" fill="#B42318">♥</text>
-          </g>
-          <g transform="translate(120, 148) rotate(-11)">
-            <rect width="45" height="31" rx="4" fill="#FFFDF7" stroke="#3B281E" stroke-width="2.2"/>
-            <path d="M2 3 L22.5 17 L43 3" stroke="#3B281E" stroke-width="2"/>
-            <text x="22.5" y="26" font-size="11" text-anchor="middle" fill="#B42318">♥</text>
-          </g>
-          <g transform="translate(90, 122) rotate(-4)">
-            <rect width="45" height="31" rx="4" fill="#FFFDF7" stroke="#3B281E" stroke-width="2.2"/>
-            <path d="M2 3 L22.5 17 L43 3" stroke="#3B281E" stroke-width="2"/>
-            <text x="22.5" y="26" font-size="11" text-anchor="middle" fill="#B42318">♥</text>
-          </g>
-        ` : ""}
+        <!-- Mason Jar Body -->
+        <path d="M62 54 H158 L168 70 C180 78 186 90 186 106 V218 C186 238 172 248 152 248 H68 C48 248 34 238 34 218 V106 C34 90 40 78 52 70 L62 54 Z"
+              fill="var(--glass-fill)" stroke="var(--ink-dark)" stroke-width="4" stroke-linejoin="round"/>
 
-        ${labelMarkup}
+        <!-- Glass Neck Rim -->
+        <rect x="58" y="44" width="104" height="11" rx="5" fill="#F7FBFB" stroke="var(--ink-dark)" stroke-width="3.5"/>
 
-        <!-- Glass Shine -->
-        <path d="M52 96 V218" stroke="rgba(255,255,255,0.9)" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Pastel Envelopes with Red Hearts Inside -->
+        <g>
+          <!-- Row 1 (Bottom) -->
+          <g transform="translate(46, 196) rotate(-14)">
+            <rect width="46" height="31" rx="3" fill="#FDF8EC" stroke="var(--ink-dark)" stroke-width="2.4"/>
+            <path d="M2 2 L23 17 L44 2" stroke="var(--ink-dark)" stroke-width="2" fill="none"/>
+            <path d="M23 25 C21 22 17 22 17 25 C17 27.5 23 30 23 30 C23 30 29 27.5 29 25 C29 22 25 22 23 25 Z" fill="#C93030"/>
+          </g>
+          <g transform="translate(88, 204) rotate(4)">
+            <rect width="46" height="31" rx="3" fill="#FBE4EA" stroke="var(--ink-dark)" stroke-width="2.4"/>
+            <path d="M2 2 L23 17 L44 2" stroke="var(--ink-dark)" stroke-width="2" fill="none"/>
+            <path d="M23 25 C21 22 17 22 17 25 C17 27.5 23 30 23 30 C23 30 29 27.5 29 25 C29 22 25 22 23 25 Z" fill="#C93030"/>
+          </g>
+          <g transform="translate(132, 192) rotate(13)">
+            <rect width="46" height="31" rx="3" fill="#E2EFE7" stroke="var(--ink-dark)" stroke-width="2.4"/>
+            <path d="M2 2 L23 17 L44 2" stroke="var(--ink-dark)" stroke-width="2" fill="none"/>
+            <path d="M23 25 C21 22 17 22 17 25 C17 27.5 23 30 23 30 C23 30 29 27.5 29 25 C29 22 25 22 23 25 Z" fill="#C93030"/>
+          </g>
+
+          <!-- Row 2 (Middle) -->
+          <g transform="translate(52, 166) rotate(10)">
+            <rect width="45" height="30" rx="3" fill="#E2EFE7" stroke="var(--ink-dark)" stroke-width="2.4"/>
+            <path d="M2 2 L22.5 16 L43 2" stroke="var(--ink-dark)" stroke-width="2" fill="none"/>
+            <path d="M22.5 24 C20.5 21 16.5 21 16.5 24 C16.5 26.5 22.5 29 22.5 29 C22.5 29 28.5 26.5 28.5 24 C28.5 21 24.5 21 22.5 24 Z" fill="#C93030"/>
+          </g>
+          <g transform="translate(118, 162) rotate(-11)">
+            <rect width="45" height="30" rx="3" fill="#FDF8EC" stroke="var(--ink-dark)" stroke-width="2.4"/>
+            <path d="M2 2 L22.5 16 L43 2" stroke="var(--ink-dark)" stroke-width="2" fill="none"/>
+            <path d="M22.5 24 C20.5 21 16.5 21 16.5 24 C16.5 26.5 22.5 29 22.5 29 C22.5 29 28.5 26.5 28.5 24 C28.5 21 24.5 21 22.5 24 Z" fill="#C93030"/>
+          </g>
+          ${open ? `
+          <g transform="translate(76, 134) rotate(-8)">
+            <rect width="45" height="30" rx="3" fill="#FBE4EA" stroke="var(--ink-dark)" stroke-width="2.4"/>
+            <path d="M2 2 L22.5 16 L43 2" stroke="var(--ink-dark)" stroke-width="2" fill="none"/>
+            <path d="M22.5 24 C20.5 21 16.5 21 16.5 24 C16.5 26.5 22.5 29 22.5 29 C22.5 29 28.5 26.5 28.5 24 C28.5 21 24.5 21 22.5 24 Z" fill="#C93030"/>
+          </g>
+          <g transform="translate(114, 130) rotate(12)">
+            <rect width="45" height="30" rx="3" fill="#E2EFE7" stroke="var(--ink-dark)" stroke-width="2.4"/>
+            <path d="M2 2 L22.5 16 L43 2" stroke="var(--ink-dark)" stroke-width="2" fill="none"/>
+            <path d="M22.5 24 C20.5 21 16.5 21 16.5 24 C16.5 26.5 22.5 29 22.5 29 C22.5 29 28.5 26.5 28.5 24 C28.5 21 24.5 21 22.5 24 Z" fill="#C93030"/>
+          </g>` : ''}
+        </g>
+
+        <!-- Hand-drawn White Label on Front (Video 1 Screen 1) -->
+        ${showLabel ? `
+        <g transform="translate(55, 118) rotate(-1.5)">
+          <rect width="110" height="62" rx="6" fill="#FFFFFF" stroke="var(--ink-dark)" stroke-width="2.8"/>
+          <text x="55" y="${lines[1] ? '28' : '38'}" font-family="'Caveat', cursive" font-size="21" font-weight="700" fill="var(--ink-dark)" text-anchor="middle">${escapeHtml(lines[0])}</text>
+          ${lines[1] ? `<text x="55" y="49" font-family="'Caveat', cursive" font-size="21" font-weight="700" fill="var(--ink-dark)" text-anchor="middle">${escapeHtml(lines[1])}</text>` : ''}
+        </g>` : ''}
+
+        <!-- Glass Highlight Reflection -->
+        <path d="M48 96 V188" stroke="rgba(255,255,255,0.88)" stroke-width="5" stroke-linecap="round"/>
 
         <!-- Golden Ribbed Lid -->
-        <g class="lid-group">
-          <rect x="57" y="26" width="116" height="22" rx="7" fill="var(--gold-lid)" stroke="#3B281E" stroke-width="3.2"/>
-          <line x1="76" y1="27" x2="76" y2="47" stroke="#3B281E" stroke-width="2.2"/>
-          <line x1="96" y1="27" x2="96" y2="47" stroke="#3B281E" stroke-width="2.2"/>
-          <line x1="115" y1="27" x2="115" y2="47" stroke="#3B281E" stroke-width="2.2"/>
-          <line x1="134" y1="27" x2="134" y2="47" stroke="#3B281E" stroke-width="2.2"/>
-          <line x1="154" y1="27" x2="154" y2="47" stroke="#3B281E" stroke-width="2.2"/>
+        <g class="jar-lid">
+          <rect x="54" y="22" width="112" height="23" rx="6" fill="var(--lid-fill)" stroke="var(--ink-dark)" stroke-width="3.8"/>
+          <line x1="72" y1="24" x2="72" y2="43" stroke="var(--ink-dark)" stroke-width="2.4"/>
+          <line x1="91" y1="24" x2="91" y2="43" stroke="var(--ink-dark)" stroke-width="2.4"/>
+          <line x1="110" y1="24" x2="110" y2="43" stroke="var(--ink-dark)" stroke-width="2.4"/>
+          <line x1="129" y1="24" x2="129" y2="43" stroke="var(--ink-dark)" stroke-width="2.4"/>
+          <line x1="148" y1="24" x2="148" y2="43" stroke="var(--ink-dark)" stroke-width="2.4"/>
         </g>
       </svg>
     `;
   }
 
+  /* Finale Open Jar with Vertical Resting Lid on Right (Video 1 Screen 5) */
   function renderFinaleJarSVG() {
     return `
-      <svg viewBox="0 0 260 230" fill="none" style="width:100%; height:100%; overflow:visible;">
+      <svg width="245" height="215" viewBox="0 0 265 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="105" cy="216" rx="68" ry="8" fill="rgba(59, 40, 32, 0.09)"/>
+        <ellipse cx="214" cy="216" rx="22" ry="6" fill="rgba(59, 40, 32, 0.09)"/>
+
         <!-- Open Jar -->
-        <path d="M56 36 H144 L152 52 C164 60 170 72 170 88 V186 C170 208 156 220 134 220 H66 C44 220 30 208 30 186 V88 C30 72 36 60 48 52 L56 36 Z"
-              fill="var(--glass-fill)" stroke="#3B281E" stroke-width="3.4" stroke-linejoin="round"/>
-        <rect x="52" y="27" width="96" height="10" rx="5" fill="#EBF8FA" stroke="#3B281E" stroke-width="2.8"/>
+        <path d="M62 34 H148 L157 48 C168 55 174 66 174 82 V186 C174 204 160 214 142 214 H68 C50 214 36 204 36 186 V82 C36 66 42 55 53 48 L62 34 Z"
+              fill="var(--glass-fill)" stroke="var(--ink-dark)" stroke-width="3.8" stroke-linejoin="round"/>
+        <rect x="58" y="24" width="94" height="10" rx="5" fill="#F7FBFB" stroke="var(--ink-dark)" stroke-width="3.4"/>
 
-        <!-- Envelopes inside -->
-        <g transform="translate(46, 162) rotate(-10)">
-          <rect width="42" height="28" rx="4" fill="#FFFDF7" stroke="#3B281E" stroke-width="2"/>
-          <path d="M2 3 L21 16 L40 3" stroke="#3B281E" stroke-width="1.8"/>
-          <text x="21" y="24" font-size="10" text-anchor="middle" fill="#B42318">♥</text>
+        <!-- Remaining notes inside -->
+        <g transform="translate(50, 162) rotate(-10)">
+          <rect width="42" height="28" rx="3" fill="#FDF8EC" stroke="var(--ink-dark)" stroke-width="2.2"/>
+          <path d="M2 2 L21 15 L40 2" stroke="var(--ink-dark)" stroke-width="1.8" fill="none"/>
+          <circle cx="21" cy="21" r="3" fill="#C93030"/>
         </g>
-        <g transform="translate(108, 164) rotate(12)">
-          <rect width="42" height="28" rx="4" fill="#FFFDF7" stroke="#3B281E" stroke-width="2"/>
-          <path d="M2 3 L21 16 L40 3" stroke="#3B281E" stroke-width="1.8"/>
-          <text x="21" y="24" font-size="10" text-anchor="middle" fill="#B42318">♥</text>
+        <g transform="translate(116, 160) rotate(12)">
+          <rect width="42" height="28" rx="3" fill="#E2EFE7" stroke="var(--ink-dark)" stroke-width="2.2"/>
+          <path d="M2 2 L21 15 L40 2" stroke="var(--ink-dark)" stroke-width="1.8" fill="none"/>
+          <circle cx="21" cy="21" r="3" fill="#C93030"/>
         </g>
-        <g transform="translate(76, 134) rotate(-4)">
-          <rect width="42" height="28" rx="4" fill="#FFFDF7" stroke="#3B281E" stroke-width="2"/>
-          <path d="M2 3 L21 16 L40 3" stroke="#3B281E" stroke-width="1.8"/>
-          <text x="21" y="24" font-size="10" text-anchor="middle" fill="#B42318">♥</text>
+        <g transform="translate(64, 132) rotate(6)">
+          <rect width="42" height="28" rx="3" fill="#FBE4EA" stroke="var(--ink-dark)" stroke-width="2.2"/>
+          <path d="M2 2 L21 15 L40 2" stroke="var(--ink-dark)" stroke-width="1.8" fill="none"/>
+          <circle cx="21" cy="21" r="3" fill="#C93030"/>
         </g>
 
-        <path d="M44 76 V182" stroke="rgba(255,255,255,0.9)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 74 V168" stroke="rgba(255,255,255,0.88)" stroke-width="4.5" stroke-linecap="round"/>
 
-        <!-- Lid standing on its side next to the jar -->
-        <g transform="translate(194, 114)">
-          <rect x="0" y="0" width="22" height="106" rx="7" fill="var(--gold-lid)" stroke="#3B281E" stroke-width="3.2"/>
-          <line x1="1" y1="20" x2="21" y2="20" stroke="#3B281E" stroke-width="2.2"/>
-          <line x1="1" y1="42" x2="21" y2="42" stroke="#3B281E" stroke-width="2.2"/>
-          <line x1="1" y1="64" x2="21" y2="64" stroke="#3B281E" stroke-width="2.2"/>
-          <line x1="1" y1="86" x2="21" y2="86" stroke="#3B281E" stroke-width="2.2"/>
+        <!-- Vertical Lid Resting Next to Jar (Video 1 Screen 5) -->
+        <g transform="translate(198, 108) rotate(5)">
+          <rect x="0" y="0" width="22" height="104" rx="6" fill="var(--lid-fill)" stroke="var(--ink-dark)" stroke-width="3.6"/>
+          <line x1="2" y1="18" x2="20" y2="18" stroke="var(--ink-dark)" stroke-width="2.2"/>
+          <line x1="2" y1="36" x2="20" y2="36" stroke="var(--ink-dark)" stroke-width="2.2"/>
+          <line x1="2" y1="54" x2="20" y2="54" stroke="var(--ink-dark)" stroke-width="2.2"/>
+          <line x1="2" y1="72" x2="20" y2="72" stroke="var(--ink-dark)" stroke-width="2.2"/>
+          <line x1="2" y1="88" x2="20" y2="88" stroke="var(--ink-dark)" stroke-width="2.2"/>
         </g>
       </svg>
     `;
   }
 
-  // Cute Cat Polaroid Illustrations matching Video 1 & 2
-  function defaultCatIllustration(slot) {
-    if (slot === 0) {
-      return `<div class="cat-svg-box" style="background:#FFF3C4;">
-        <svg viewBox="0 0 100 100" width="84" height="84">
-          <circle cx="50" cy="54" r="28" fill="#D6C7B2" stroke="#3B281E" stroke-width="2.5"/>
-          <polygon points="26,36 32,16 44,30" fill="#D6C7B2" stroke="#3B281E" stroke-width="2.5"/>
-          <polygon points="74,36 68,16 56,30" fill="#D6C7B2" stroke="#3B281E" stroke-width="2.5"/>
-          <circle cx="40" cy="48" r="3.5" fill="#3B281E"/><circle cx="60" cy="48" r="3.5" fill="#3B281E"/>
-          <ellipse cx="50" cy="58" rx="6" ry="5" fill="#F472B6"/>
-          <path d="M30 74 Q50 92 70 74 L62 88 L38 88 Z" fill="#FACC15" stroke="#3B281E" stroke-width="2"/>
-        </svg>
-      </div>`;
+  /* 3 Cute Illustrated Cat Polaroid SVGs matching Video 1 & 2 */
+  function getDefaultPolaroidArt(idx) {
+    if (idx === 0) {
+      // Happy tabby cat in yellow bandana
+      return `
+        <svg class="polaroid-art" viewBox="0 0 120 120" style="background:#F7EFE4;">
+          <circle cx="60" cy="62" r="34" fill="#D8C3AE" stroke="#3B2820" stroke-width="2.5"/>
+          <polygon points="32,42 28,16 50,32" fill="#D8C3AE" stroke="#3B2820" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="88,42 92,16 70,32" fill="#D8C3AE" stroke="#3B2820" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="48" cy="56" r="4.5" fill="#2A201C"/>
+          <circle cx="72" cy="56" r="4.5" fill="#2A201C"/>
+          <polygon points="56,65 64,65 60,70" fill="#E88B98"/>
+          <path d="M52 74 Q60 82 68 74" stroke="#3B2820" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <polygon points="34,88 86,88 60,114" fill="#F2C94C" stroke="#3B2820" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>`;
     }
-    if (slot === 1) {
-      return `<div class="cat-svg-box" style="background:#E5E7EB;">
-        <svg viewBox="0 0 100 100" width="84" height="84">
-          <circle cx="50" cy="56" r="29" fill="#9CA3AF" stroke="#3B281E" stroke-width="2.5"/>
-          <polygon points="25,38 30,16 44,31" fill="#9CA3AF" stroke="#3B281E" stroke-width="2.5"/>
-          <polygon points="75,38 70,16 56,31" fill="#9CA3AF" stroke="#3B281E" stroke-width="2.5"/>
-          <circle cx="39" cy="52" r="10" fill="#F59E0B" stroke="#3B281E" stroke-width="2.5"/>
-          <circle cx="61" cy="52" r="10" fill="#F59E0B" stroke="#3B281E" stroke-width="2.5"/>
-          <line x1="49" y1="52" x2="51" y2="52" stroke="#3B281E" stroke-width="2.5"/>
-          <path d="M45 67 Q50 71 55 67" stroke="#3B281E" stroke-width="2.2" fill="none"/>
-        </svg>
-      </div>`;
+    if (idx === 1) {
+      // Grey cat wearing round yellow sunglasses
+      return `
+        <svg class="polaroid-art" viewBox="0 0 120 120" style="background:#EFECE8;">
+          <circle cx="60" cy="66" r="36" fill="#8C8F94" stroke="#3B2820" stroke-width="2.5"/>
+          <polygon points="30,44 26,16 50,34" fill="#8C8F94" stroke="#3B2820" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="90,44 94,16 70,34" fill="#8C8F94" stroke="#3B2820" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="45" cy="62" r="13" fill="#F2C94C" stroke="#222" stroke-width="3"/>
+          <circle cx="75" cy="62" r="13" fill="#F2C94C" stroke="#222" stroke-width="3"/>
+          <line x1="58" y1="62" x2="62" y2="62" stroke="#222" stroke-width="3"/>
+          <polygon points="56,77 64,77 60,82" fill="#E88B98"/>
+        </svg>`;
     }
-    return `<div class="cat-svg-box" style="background:#E0F2FE;">
-      <svg viewBox="0 0 100 100" width="84" height="84">
-        <circle cx="48" cy="58" r="25" fill="#E7D7C1" stroke="#3B281E" stroke-width="2.5"/>
-        <polygon points="27,42 32,22 43,36" fill="#E7D7C1" stroke="#3B281E" stroke-width="2.5"/>
-        <polygon points="69,42 64,22 53,36" fill="#E7D7C1" stroke="#3B281E" stroke-width="2.5"/>
-        <path d="M70 56 Q84 34 78 22" stroke="#E7D7C1" stroke-width="10" stroke-linecap="round"/>
-        <path d="M70 56 Q84 34 78 22" stroke="#3B281E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <circle cx="40" cy="54" r="3" fill="#3B281E"/><circle cx="56" cy="54" r="3" fill="#3B281E"/>
-        <circle cx="48" cy="61" r="2.5" fill="#F472B6"/>
-      </svg>
-    </div>`;
+    // Small kitten waving one paw
+    return `
+      <svg class="polaroid-art" viewBox="0 0 120 120" style="background:#D9ECEF;">
+        <circle cx="56" cy="66" r="30" fill="#E5CFAF" stroke="#3B2820" stroke-width="2.5"/>
+        <polygon points="32,48 28,22 48,38" fill="#E5CFAF" stroke="#3B2820" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="80,48 84,22 64,38" fill="#E5CFAF" stroke="#3B2820" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="46" cy="62" r="4" fill="#2A201C"/>
+        <circle cx="66" cy="62" r="4" fill="#2A201C"/>
+        <polygon points="53,70 59,70 56,74" fill="#E88B98"/>
+        <rect x="86" y="34" width="16" height="44" rx="8" fill="#E5CFAF" stroke="#3B2820" stroke-width="2.5" transform="rotate(14 86 34)"/>
+      </svg>`;
   }
 
   /* =========================================================
-     SOUND EFFECTS (POP / CHIME)
+     SOUND & INTERACTION HELPERS
      ========================================================= */
-  function playPopSound() {
-    if (!soundOn) return;
-    const customPlayer = document.getElementById("customMusicPlayer");
-    if (config.musicData && customPlayer.paused) {
-      customPlayer.play().catch(() => {});
-    }
+  function playSoftChime(freq = 620) {
+    if (!soundEnabled) return;
+    const bgAudio = document.getElementById("bgMusicPlayer");
+    if (config.musicData && !bgAudio.paused) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.38, now + 0.14);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(860, now + 0.14);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
       osc.start(now);
-      osc.stop(now + 0.26);
+      osc.stop(now + 0.3);
     } catch (e) {}
   }
 
+  function popHeart(x, y) {
+    const h = document.createElement("div");
+    h.className = "pop-heart";
+    h.textContent = ["♥", "♡", "✨"][Math.floor(Math.random() * 3)];
+    h.style.left = ((x || window.innerWidth / 2) + (Math.random() * 36 - 18)) + "px";
+    h.style.top = (y || window.innerHeight / 2) + "px";
+    h.style.color = "var(--primary)";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1200);
+  }
+
+  function goToScreen(num) {
+    currentScreen = num;
+    document.querySelectorAll(".screen").forEach((el, i) => {
+      el.classList.toggle("active", i + 1 === num);
+    });
+  }
+
   /* =========================================================
-     LIVE VIEW RENDERING & NAVIGATION
+     RENDER LIVE EXPERIENCE FROM CONFIG
      ========================================================= */
   function renderLiveExperience() {
-    document.body.setAttribute("data-look", config.look || "honey-jar");
+    document.body.setAttribute("data-theme", config.look || "honey-jar");
 
-    const greetingName = (config.theirName && config.theirName.trim()) ? config.theirName.trim() : config.ifNoName;
-    document.getElementById("liveGreeting").textContent = greetingName;
-    document.getElementById("liveFirstLine").textContent = config.firstLine;
+    const who = (config.theirName && config.theirName.trim())
+      ? config.theirName.trim()
+      : (config.ifNoName || "Hey you");
+
     document.getElementById("liveSmallTop").textContent = config.smallTop;
+    document.getElementById("liveMainHeading").innerHTML =
+      `<span class="accent-name">${escapeHtml(who)},</span> ${escapeHtml(config.firstLine)}`;
     document.getElementById("liveUnderJar").textContent = config.lineUnderJar;
     document.getElementById("openJarBtn").textContent = config.openButton;
 
-    document.getElementById("jarScreen1").innerHTML = renderJarSVG(true, false, false);
-    document.getElementById("jarScreen2").innerHTML = renderJarSVG(false, true, false);
-    document.getElementById("jarScreen3").innerHTML = renderJarSVG(false, true, false);
-    document.getElementById("jarScreen5").innerHTML = renderFinaleJarSVG();
+    document.getElementById("introJarMount").innerHTML = renderJarSVG({ open: false, showLabel: true });
+    document.getElementById("activeJarMount").innerHTML = renderJarSVG({ open: true, showLabel: false });
+    document.getElementById("stuckJarMount").innerHTML = renderJarSVG({ open: true, showLabel: false });
+    document.getElementById("finaleJarMount").innerHTML = renderFinaleJarSVG();
 
-    document.getElementById("liveShakeTitle").textContent = config.shakeTitle;
+    document.getElementById("liveShakeHeading").textContent = config.shakeTitle;
+    document.getElementById("liveUnderShake").textContent = config.underShake;
     document.getElementById("liveAfterNote").textContent = config.afterNote;
     document.getElementById("turnOnShakeBtn").textContent = config.shakeBtnText;
-    document.getElementById("nextReasonBtn").textContent = config.nextBtnText;
+    document.getElementById("nextScreenBtn").textContent = config.nextBtnText;
 
-    document.getElementById("liveBottomTitle").textContent = config.bottomTitle;
+    document.getElementById("liveBottomHeading").textContent = config.bottomTitle;
     document.getElementById("liveUnderBottom").textContent = config.underBottom;
-    document.getElementById("liveBiggestTop").textContent = config.topOfLetter;
+    document.getElementById("liveBiggestTitle").textContent = config.topOfLetter;
     document.getElementById("liveBiggestBody").textContent = config.biggestLetter;
     document.getElementById("oneMoreThingBtn").textContent = config.bottomNextBtn;
 
-    document.getElementById("livePhotosTitle").textContent = config.photosTitle;
+    document.getElementById("livePhotosHeading").textContent = config.photosTitle;
     document.getElementById("liveLineUnderPhotos").textContent = config.lineUnderPhotos;
     document.getElementById("keepGoingBtn").textContent = config.photosNextBtn;
 
     for (let i = 0; i < 3; i++) {
-      const slotEl = document.getElementById(`livePhotoSlot${i}`);
-      slotEl.innerHTML = config.photos[i]
-        ? `<img src="${config.photos[i]}" alt="Moment ${i + 1}" />`
-        : defaultCatIllustration(i);
-      const stickerPrefix = config.stickers[i] ? `${config.stickers[i]} ` : "";
-      document.getElementById(`liveCap${i}`).textContent = stickerPrefix + (config.captions[i] || "");
+      document.getElementById(`liveCap${i}`).textContent = config.captions[i] || "";
+      document.getElementById(`liveSticker${i}`).textContent = config.stickers[i] || "";
+      const slot = document.getElementById(`livePhotoSlot${i}`);
+      if (config.photos[i]) {
+        slot.innerHTML = `<img src="${config.photos[i]}" alt="${escapeHtml(config.captions[i])}" />`;
+      } else {
+        slot.innerHTML = getDefaultPolaroidArt(i);
+      }
     }
 
-    document.getElementById("liveEndBigLine").textContent = config.endBigLine;
-    document.getElementById("liveEndUnderIt").textContent = config.endUnderIt;
+    document.getElementById("liveEndBig").textContent = config.endBigLine;
+    document.getElementById("liveEndSub").textContent = config.endUnderIt;
     document.getElementById("liveBeforeSig").textContent = config.beforeSig;
     document.getElementById("liveSignedBy").textContent = config.signedBy;
-    document.getElementById("shakeItAgainBtn").textContent = config.replayBtnText;
+    document.getElementById("shakeAgainBtn").textContent = config.replayBtnText;
 
     const waBtn = document.getElementById("liveWaBtn");
     const digits = (config.waNumber || "").replace(/\D/g, "");
@@ -2015,186 +2158,175 @@
     }
 
     if (config.musicData) {
-      document.getElementById("customMusicPlayer").src = config.musicData;
+      document.getElementById("bgMusicPlayer").src = config.musicData;
     }
+
+    renderCurrentReason(noteIndex);
   }
 
-  function goToScreen(num) {
-    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-    document.getElementById(`screen${num}`).classList.add("active");
-  }
-
-  function showReasonCard(index) {
+  function renderCurrentReason(idx) {
     const list = config.reasons.length ? config.reasons : REASONS_100;
-    noteIndex = ((index % list.length) + list.length) % list.length;
-    document.getElementById("liveNoteHeading").textContent = `${config.onEachNote} #${noteIndex + 1}`;
-    document.getElementById("liveNoteBody").textContent = list[noteIndex];
+    noteIndex = ((idx % list.length) + list.length) % list.length;
+
+    document.getElementById("reasonProgress").textContent = `${noteIndex + 1} of ${list.length} notes`;
+    document.getElementById("ruledNoteHeader").textContent = `${config.onEachNote} #${noteIndex + 1}`;
+    document.getElementById("ruledNoteBody").textContent = list[noteIndex];
 
     const card = document.getElementById("ruledNoteCard");
-    card.style.backgroundColor = NOTE_PASTELS[noteIndex % NOTE_PASTELS.length];
+    card.style.backgroundColor = NOTE_BG_CYCLE[noteIndex % NOTE_BG_CYCLE.length];
     card.style.animation = "none";
     void card.offsetWidth;
-    card.style.animation = "unfoldNote 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+    card.style.animation = "unfoldCard 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards";
   }
 
-  function triggerShakePull() {
-    const jar = document.getElementById("jarScreen2");
-    jar.classList.remove("jar-wobble");
+  function shakeJarAndNextNote(e) {
+    const jar = document.getElementById("activeJarMount");
+    jar.classList.remove("jar-shake");
     void jar.offsetWidth;
-    jar.classList.add("jar-wobble");
-    playPopSound();
-    showReasonCard(noteIndex + 1);
+    jar.classList.add("jar-shake");
+    playSoftChime(580);
+    popHeart(e?.clientX, e?.clientY);
+    renderCurrentReason(noteIndex + 1);
   }
 
-  // Screen 1 -> Screen 2
-  document.getElementById("openJarBtn").addEventListener("click", () => {
-    const svg = document.querySelector("#jarScreen1 .jar-svg");
-    svg.classList.add("jar-open", "jar-wobble");
-    playPopSound();
+  /* =========================================================
+     LIVE SCREEN NAVIGATION & EVENTS
+     ========================================================= */
+  document.getElementById("openJarBtn").addEventListener("click", (e) => {
+    const svg = document.querySelector("#introJarMount .jar-svg");
+    svg.classList.add("jar-opened", "jar-shake");
+    playSoftChime(520);
+    popHeart(e.clientX, e.clientY);
+    if (config.musicData && soundEnabled) {
+      document.getElementById("bgMusicPlayer").play().catch(() => {});
+    }
     setTimeout(() => {
-      showReasonCard(0);
+      renderCurrentReason(0);
       goToScreen(2);
-    }, 450);
+    }, 480);
   });
 
-  document.getElementById("jarScreen1").addEventListener("click", () => document.getElementById("openJarBtn").click());
-  document.getElementById("jarScreen2").addEventListener("click", triggerShakePull);
-  document.getElementById("ruledNoteCard").addEventListener("click", triggerShakePull);
-  document.getElementById("nextReasonBtn").addEventListener("click", triggerShakePull);
+  document.getElementById("introJarMount").addEventListener("click", () => {
+    document.getElementById("openJarBtn").click();
+  });
 
-  // Device Shake Support
+  document.getElementById("activeJarMount").addEventListener("click", shakeJarAndNextNote);
+  document.getElementById("ruledNoteCard").addEventListener("click", shakeJarAndNextNote);
+
   let lastShakeTime = 0;
-  function handleShakeMotion(e) {
-    const acc = e.accelerationIncludingGravity;
-    if (!acc) return;
-    if (Math.abs(acc.x) + Math.abs(acc.y) + Math.abs(acc.z) > 26 && Date.now() - lastShakeTime > 850) {
+  function handleDeviceShake(ev) {
+    const a = ev.accelerationIncludingGravity;
+    if (!a) return;
+    if (Math.abs(a.x) + Math.abs(a.y) + Math.abs(a.z) > 25 && Date.now() - lastShakeTime > 850) {
       lastShakeTime = Date.now();
-      if (document.getElementById("screen2").classList.contains("active")) triggerShakePull();
-      if (document.getElementById("screen3").classList.contains("active")) tipOverStuckJar();
+      if (currentScreen === 2) shakeJarAndNextNote();
+      if (currentScreen === 3) tipStuckJar();
     }
   }
 
   document.getElementById("turnOnShakeBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("turnOnShakeBtn");
     if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
       try {
-        const res = await DeviceMotionEvent.requestPermission();
-        if (res === "granted") window.addEventListener("devicemotion", handleShakeMotion);
+        const perm = await DeviceMotionEvent.requestPermission();
+        if (perm === "granted") {
+          window.addEventListener("devicemotion", handleDeviceShake);
+          btn.textContent = "Shake enabled ✓";
+        }
       } catch (e) {}
     } else {
-      window.addEventListener("devicemotion", handleShakeMotion);
+      window.addEventListener("devicemotion", handleDeviceShake);
+      btn.textContent = "Shake enabled ✓";
     }
-    document.getElementById("turnOnShakeBtn").textContent = "Shake enabled ✓";
   });
 
-  // Screen 2 -> Screen 3 (Stuck Note)
-  let stuckNoteOpened = false;
-  function tipOverStuckJar() {
-    const svg = document.querySelector("#jarScreen3 .jar-svg");
-    svg.classList.add("jar-tipped");
-    playPopSound();
-    if (!stuckNoteOpened) {
-      stuckNoteOpened = true;
+  let stuckTipped = false;
+  function tipStuckJar(e) {
+    const svg = document.querySelector("#stuckJarMount .jar-svg");
+    svg.classList.add("jar-tipped-anim");
+    playSoftChime(660);
+    if (!stuckTipped) {
+      stuckTipped = true;
       setTimeout(() => {
+        popHeart(e?.clientX, e?.clientY);
         document.getElementById("liveUnderBottom").style.display = "none";
-        document.getElementById("biggestLetterCard").style.display = "block";
+        document.getElementById("biggestLetterBox").style.display = "block";
         document.getElementById("oneMoreThingBtn").style.display = "inline-flex";
       }, 450);
     }
   }
 
-  document.getElementById("skipToBottomBtn").addEventListener("click", () => {
-    stuckNoteOpened = false;
-    document.getElementById("jarScreen3").innerHTML = renderJarSVG(false, true, false);
+  document.getElementById("nextScreenBtn").addEventListener("click", () => {
+    stuckTipped = false;
+    document.getElementById("stuckJarMount").innerHTML = renderJarSVG({ open: true, showLabel: false });
     document.getElementById("liveUnderBottom").style.display = "block";
-    document.getElementById("biggestLetterCard").style.display = "none";
+    document.getElementById("biggestLetterBox").style.display = "none";
     document.getElementById("oneMoreThingBtn").style.display = "none";
     goToScreen(3);
   });
 
-  document.getElementById("jarScreen3").addEventListener("click", tipOverStuckJar);
+  document.getElementById("stuckJarMount").addEventListener("click", tipStuckJar);
   document.getElementById("oneMoreThingBtn").addEventListener("click", () => {
-    playPopSound();
+    playSoftChime(700);
     goToScreen(4);
   });
 
-  // Polaroid Zoom
-  document.querySelectorAll(".polaroid-item").forEach(item => {
-    item.addEventListener("click", () => {
-      const wasZoomed = item.classList.contains("zoomed");
-      document.querySelectorAll(".polaroid-item").forEach(p => p.classList.remove("zoomed"));
-      if (!wasZoomed) item.classList.add("zoomed");
-      playPopSound();
+  document.querySelectorAll(".polaroid-item").forEach(card => {
+    card.addEventListener("click", () => {
+      const wasZoomed = card.classList.contains("zoomed");
+      document.querySelectorAll(".polaroid-item").forEach(c => c.classList.remove("zoomed"));
+      if (!wasZoomed) card.classList.add("zoomed");
+      playSoftChime(640);
     });
   });
 
-  // Screen 4 -> Screen 5
   document.getElementById("keepGoingBtn").addEventListener("click", () => {
-    playPopSound();
+    playSoftChime(740);
     goToScreen(5);
   });
 
-  document.getElementById("shakeItAgainBtn").addEventListener("click", () => {
+  document.getElementById("shakeAgainBtn").addEventListener("click", () => {
     noteIndex = 0;
-    document.getElementById("jarScreen1").innerHTML = renderJarSVG(true, false, false);
+    document.getElementById("introJarMount").innerHTML = renderJarSVG({ open: false, showLabel: true });
     goToScreen(1);
   });
 
-  // Sound Toggle
   document.getElementById("soundToggleBtn").addEventListener("click", () => {
-    soundOn = !soundOn;
-    document.getElementById("iconSoundOn").style.display = soundOn ? "block" : "none";
-    document.getElementById("iconSoundOff").style.display = soundOn ? "none" : "block";
-    const player = document.getElementById("customMusicPlayer");
-    if (!soundOn) player.pause();
-    else if (config.musicData) player.play().catch(() => {});
+    soundEnabled = !soundEnabled;
+    document.getElementById("iconSpeakerOn").style.display = soundEnabled ? "block" : "none";
+    document.getElementById("iconSpeakerOff").style.display = soundEnabled ? "none" : "block";
+    const bgAudio = document.getElementById("bgMusicPlayer");
+    if (config.musicData) {
+      if (soundEnabled) bgAudio.play().catch(() => {});
+      else bgAudio.pause();
+    }
   });
 
   /* =========================================================
-     "MAKE IT YOURS" EDITOR LOGIC (VIDEO 2)
+     "MAKE IT YOURS" FULL-SCREEN EDITOR LOGIC (VIDEO 2)
      ========================================================= */
   function updateMiniPreview() {
-    document.body.setAttribute("data-look", draftConfig.look || "honey-jar");
-    const who = draftConfig.theirName.trim() || draftConfig.ifNoName || "Hey you";
-    document.getElementById("miniGreeting").textContent = who;
-    document.getElementById("miniFirstLine").textContent = draftConfig.firstLine;
-    document.getElementById("miniOpenBtn").textContent = draftConfig.openButton;
-    const savedWords = config.jarWords;
-    config.jarWords = draftConfig.jarWords;
-    document.getElementById("miniJarPreview").innerHTML = renderJarSVG(true, false, false);
-    config.jarWords = savedWords;
+    document.body.setAttribute("data-theme", draftConfig.look);
+    const who = (draftConfig.theirName && draftConfig.theirName.trim())
+      ? draftConfig.theirName.trim()
+      : (draftConfig.ifNoName || "Hey you");
+    document.getElementById("miniTopTag").textContent = draftConfig.smallTop;
+    document.getElementById("miniTitle").innerHTML = `<span>${escapeHtml(who)},</span> ${escapeHtml(draftConfig.firstLine)}`;
+    document.getElementById("miniSub").textContent = draftConfig.lineUnderJar;
+    document.getElementById("miniBtn").textContent = draftConfig.openButton;
+    document.getElementById("miniJarPreview").innerHTML = renderJarSVG({ open: false, showLabel: true, mini: true, source: draftConfig });
   }
 
-  function autoSaveConfig() {
-    updateMiniPreview();
-  }
-
-  function openEditor() {
-    draftConfig = structuredClone(config);
-    document.getElementById("liveView").classList.add("hidden");
-    document.getElementById("editorView").classList.add("active");
-    window.scrollTo(0, 0);
-
-    document.querySelectorAll(".look-card").forEach(card => {
-      card.classList.toggle("selected", card.getAttribute("data-look") === draftConfig.look);
-    });
-
-    document.getElementById("edTheirName").value = draftConfig.theirName;
-    document.getElementById("edFirstLine").value = draftConfig.firstLine;
-    document.getElementById("edJarWords").value = draftConfig.jarWords;
-    document.getElementById("edSmallTop").value = draftConfig.smallTop;
-    document.getElementById("edIfNoName").value = draftConfig.ifNoName;
-    document.getElementById("edLineUnderJar").value = draftConfig.lineUnderJar;
-    document.getElementById("edOpenButton").value = draftConfig.openButton;
-
-    // Render all 100 editable reason inputs
-    const container = document.getElementById("edReasonsContainer");
+  function renderEditorReasonsList() {
+    const container = document.getElementById("edReasonsList");
+    document.getElementById("edReasonCount").textContent = draftConfig.reasons.length;
     container.innerHTML = "";
     draftConfig.reasons.forEach((txt, i) => {
       const row = document.createElement("div");
-      row.className = "reason-item-row";
+      row.className = "reason-row-item";
       row.innerHTML = `
-        <span class="reason-num-badge">#${i + 1}</span>
-        <input class="ed-input" value="${txt.replace(/"/g, '&quot;')}" data-ridx="${i}" />
+        <span class="reason-num-pill">#${i + 1}</span>
+        <input class="ed-input" value="${escapeHtml(txt)}" data-ridx="${i}" style="padding:8px 11px; font-size:0.86rem;" />
       `;
       row.querySelector("input").addEventListener("input", (e) => {
         draftConfig.reasons[i] = e.target.value;
@@ -2202,6 +2334,59 @@
       });
       container.appendChild(row);
     });
+  }
+
+  function renderEditorPhotos() {
+    for (let i = 0; i < 3; i++) {
+      const thumb = document.getElementById(`edThumb${i}`);
+      if (draftConfig.photos[i]) {
+        thumb.innerHTML = `<img src="${draftConfig.photos[i]}" alt="Photo ${i + 1}" />`;
+      } else {
+        thumb.innerHTML = getDefaultPolaroidArt(i);
+      }
+      document.getElementById(`edCap${i}`).value = draftConfig.captions[i] || "";
+    }
+  }
+
+  window.handleReplacePhoto = async function(slot, input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    const compressed = await compressImageToDataUrl(file, 160, 0.58);
+    draftConfig.photos[slot] = compressed;
+    renderEditorPhotos();
+    autoSaveConfig();
+  };
+
+  window.cycleSticker = function(slot) {
+    const cur = draftConfig.stickers[slot] || "";
+    const nextIdx = (STICKER_CHOICES.indexOf(cur) + 1) % STICKER_CHOICES.length;
+    draftConfig.stickers[slot] = STICKER_CHOICES[nextIdx];
+    autoSaveConfig();
+  };
+
+  function autoSaveConfig() {
+    // Keep edits in draftConfig & mini preview without overwriting the base website's saved config
+    const badge = document.getElementById("savedStatusBadge");
+    badge.textContent = "✓ Draft ready for link";
+    updateMiniPreview();
+  }
+
+  function openEditor() {
+    draftConfig = structuredClone(config);
+    document.getElementById("liveView").classList.add("hidden");
+    document.getElementById("editorView").classList.add("active");
+
+    document.querySelectorAll(".look-card").forEach(card => {
+      card.classList.toggle("selected", card.getAttribute("data-look") === draftConfig.look);
+    });
+
+    document.getElementById("edTheirName").value = draftConfig.theirName || "";
+    document.getElementById("edFirstLine").value = draftConfig.firstLine;
+    document.getElementById("edJarWords").value = draftConfig.jarWords;
+    document.getElementById("edSmallTop").value = draftConfig.smallTop;
+    document.getElementById("edIfNoName").value = draftConfig.ifNoName;
+    document.getElementById("edLineUnderJar").value = draftConfig.lineUnderJar;
+    document.getElementById("edOpenButton").value = draftConfig.openButton;
 
     document.getElementById("edShakeTitle").value = draftConfig.shakeTitle;
     document.getElementById("edUnderShake").value = draftConfig.underShake;
@@ -2216,14 +2401,12 @@
     document.getElementById("edTopOfLetter").value = draftConfig.topOfLetter;
     document.getElementById("edBottomNextBtn").value = draftConfig.bottomNextBtn;
 
-    renderEditorPhotos();
-
     document.getElementById("edPhotosTitle").value = draftConfig.photosTitle;
     document.getElementById("edLineUnderPhotos").value = draftConfig.lineUnderPhotos;
     document.getElementById("edPhotosNextBtn").value = draftConfig.photosNextBtn;
 
     document.getElementById("edSignedBy").value = draftConfig.signedBy;
-    document.getElementById("edWaNumber").value = draftConfig.waNumber;
+    document.getElementById("edWaNumber").value = draftConfig.waNumber || "";
 
     document.getElementById("edEndBigLine").value = draftConfig.endBigLine;
     document.getElementById("edEndUnderIt").value = draftConfig.endUnderIt;
@@ -2232,73 +2415,21 @@
     document.getElementById("edWaBtnText").value = draftConfig.waBtnText;
     document.getElementById("edReplayBtnText").value = draftConfig.replayBtnText;
 
-    updateMiniPreview();
-  }
+    document.getElementById("edMusicStatus").textContent = draftConfig.musicName || "No music";
 
-  function renderEditorPhotos() {
-    const grid = document.getElementById("edPhotosGrid");
-    grid.innerHTML = "";
-    const STICKER_CHOICES = ["", "💛", "🥰", "✨", "🐾", "🌸"];
-
-    for (let i = 0; i < 3; i++) {
-      const slot = document.createElement("div");
-      slot.className = "ed-photo-slot";
-      slot.innerHTML = `
-        <div class="ed-photo-thumb">
-          ${draftConfig.photos[i] ? `<img src="${draftConfig.photos[i]}" />` : defaultCatIllustration(i)}
-        </div>
-        <label class="ed-mini-btn">
-          🖼 Replace
-          <input type="file" accept="image/*" hidden onchange="handleReplacePhoto(${i}, this)" />
-        </label>
-        <button type="button" class="ed-mini-btn" onclick="cycleSticker(${i})">
-          ☺ Sticker ${draftConfig.stickers[i] || ""}
-        </button>
-        <input class="ed-input" style="padding:6px 8px; font-size:0.78rem;" value="${(draftConfig.captions[i] || "").replace(/"/g, '&quot;')}" oninput="updateCaption(${i}, this.value)" />
-      `;
-      grid.appendChild(slot);
-    }
-
-    window.cycleSticker = function(slot) {
-      const cur = draftConfig.stickers[slot] || "";
-      const next = STICKER_CHOICES[(STICKER_CHOICES.indexOf(cur) + 1) % STICKER_CHOICES.length];
-      draftConfig.stickers[slot] = next;
-      renderEditorPhotos();
-      autoSaveConfig();
-    };
-
-    window.updateCaption = function(slot, val) {
-      draftConfig.captions[slot] = val;
-      autoSaveConfig();
-    };
-  }
-
-  window.handleReplacePhoto = async function(slot, input) {
-    const file = input.files?.[0];
-    if (!file) return;
-    const compressed = await compressImageToDataUrl(file, 320, 0.72);
-    draftConfig.photos[slot] = compressed;
+    renderEditorReasonsList();
     renderEditorPhotos();
-    autoSaveConfig();
-  };
+    updateMiniPreview();
+    window.scrollTo(0, 0);
+  }
 
-  async function closeEditorAndMakeLive(showSharePopup = true) {
+  function closeEditorAndMakeLive(showSharePopup = true) {
     draftConfig.reasons = draftConfig.reasons.map(r => r.trim()).filter(Boolean);
     if (!draftConfig.reasons.length) draftConfig.reasons = [...REASONS_100];
 
-    const liveBtn = document.getElementById("makeItLiveBtn");
-    const prevBtnText = liveBtn.textContent;
-    if (showSharePopup) {
-      liveBtn.textContent = "Creating short link...";
-      liveBtn.disabled = true;
-    }
+    const shareUrl = generateShareUrl(draftConfig);
 
-    const shareUrl = showSharePopup ? await generateShortShareUrl(draftConfig) : "";
-
-    liveBtn.textContent = prevBtnText;
-    liveBtn.disabled = false;
-
-    // Always keep the live page itself on the untouched original template unless opened via a shared hash
+    // Always keep the live page itself on the untouched original template unless opened via #jar=...
     config = structuredClone(DEFAULT_CONFIG);
     try {
       window.history.replaceState(null, "", window.location.href.split("#")[0]);
@@ -2332,38 +2463,25 @@
     }
   }
 
-  // Copy Link Button in Share Modal (with iFrame-safe fallback)
-  document.getElementById("copyShareUrlBtn").addEventListener("click", () => {
-    const urlInput = document.getElementById("shareUrlInput");
-    const copyBtn = document.getElementById("copyShareUrlBtn");
-    urlInput.select();
-    urlInput.setSelectionRange(0, 99999);
-    try {
-      document.execCommand("copy");
-    } catch (e) {}
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(urlInput.value).catch(() => {});
-    }
-    copyBtn.textContent = "Copied! ✓";
-    copyBtn.classList.add("copied");
+  // Accordion toggle
+  document.querySelectorAll(".acc-header").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.parentElement.classList.toggle("open");
+    });
   });
 
-  document.getElementById("closeShareModalBtn").addEventListener("click", () => {
-    const shareUrl = document.getElementById("shareUrlInput").value;
-    document.getElementById("shareModalBackdrop").classList.remove("open");
-    if (shareUrl && (shareUrl.includes("#b=") || shareUrl.includes("#p=") || shareUrl.includes("#jar="))) {
-      window.location.href = shareUrl;
-    }
+  // Look selector
+  document.querySelectorAll(".look-card").forEach(card => {
+    card.addEventListener("click", () => {
+      document.querySelectorAll(".look-card").forEach(c => c.classList.remove("selected"));
+      card.classList.add("selected");
+      draftConfig.look = card.getAttribute("data-look");
+      autoSaveConfig();
+    });
   });
 
-  document.getElementById("shareModalBackdrop").addEventListener("click", (e) => {
-    if (e.target.id === "shareModalBackdrop") {
-      document.getElementById("shareModalBackdrop").classList.remove("open");
-    }
-  });
-
-  // Bind all editor inputs to live auto-save
-  const FIELD_BINDINGS = [
+  // Live Input Bindings
+  const fieldBindings = [
     ["edTheirName", "theirName"],
     ["edFirstLine", "firstLine"],
     ["edJarWords", "jarWords"],
@@ -2395,65 +2513,95 @@
     ["edReplayBtnText", "replayBtnText"]
   ];
 
-  FIELD_BINDINGS.forEach(([elId, key]) => {
+  fieldBindings.forEach(([elId, key]) => {
     document.getElementById(elId).addEventListener("input", (e) => {
       draftConfig[key] = e.target.value;
       autoSaveConfig();
     });
   });
 
-  // Look selector
-  document.querySelectorAll(".look-card").forEach(card => {
-    card.addEventListener("click", () => {
-      document.querySelectorAll(".look-card").forEach(c => c.classList.remove("selected"));
-      card.classList.add("selected");
-      draftConfig.look = card.getAttribute("data-look");
+  [0, 1, 2].forEach(i => {
+    document.getElementById(`edCap${i}`).addEventListener("input", (e) => {
+      draftConfig.captions[i] = e.target.value;
       autoSaveConfig();
     });
   });
 
-  // Accordions
-  document.querySelectorAll(".accordion-header").forEach(btn => {
-    btn.addEventListener("click", () => {
-      btn.parentElement.classList.toggle("open");
-    });
+  document.getElementById("edAddReasonBtn").addEventListener("click", () => {
+    draftConfig.reasons.push("Another little reason I love you.");
+    renderEditorReasonsList();
+    autoSaveConfig();
   });
 
-  // Music Upload
   document.getElementById("edMusicInput").addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (!file || file.size > 3 * 1024 * 1024) return;
     const reader = new FileReader();
     reader.onload = () => {
       draftConfig.musicData = reader.result;
-      document.getElementById("edMusicStatus").textContent = `♪ ${file.name} uploaded`;
+      draftConfig.musicName = file.name;
+      document.getElementById("edMusicStatus").textContent = file.name;
       autoSaveConfig();
     };
     reader.readAsDataURL(file);
   });
 
-  // Editor Navigation & Reset
-  document.getElementById("makeItYoursBtn").addEventListener("click", openEditor);
-  document.getElementById("watermarkPill").addEventListener("click", openEditor);
+  document.getElementById("openEditorBtn").addEventListener("click", openEditor);
+  document.getElementById("sharedMakeYoursPill").addEventListener("click", () => {
+    document.body.classList.remove("shared-gift-mode");
+    openEditor();
+  });
   document.getElementById("editorBackBtn").addEventListener("click", () => closeEditorAndMakeLive(false));
   document.getElementById("makeItLiveBtn").addEventListener("click", () => closeEditorAndMakeLive(true));
 
-  document.getElementById("resetAllBtn").addEventListener("click", () => {
+  // Copy Link & Share Modal Controls
+  document.getElementById("copyShareUrlBtn").addEventListener("click", () => {
+    const input = document.getElementById("shareUrlInput");
+    const btn = document.getElementById("copyShareUrlBtn");
+    input.select();
+    input.setSelectionRange(0, 99999);
+    try {
+      document.execCommand("copy");
+    } catch (e) {
+      if (navigator.clipboard) navigator.clipboard.writeText(input.value).catch(() => {});
+    }
+    btn.textContent = "Copied! ✓";
+    btn.classList.add("copied");
+  });
+
+  document.getElementById("closeShareModalBtn").addEventListener("click", () => {
+    const shareUrl = document.getElementById("shareUrlInput").value;
+    document.getElementById("shareModalBackdrop").classList.remove("open");
+    if (shareUrl && shareUrl.includes("#jar=")) {
+      window.location.href = shareUrl;
+    }
+  });
+
+  document.getElementById("shareModalBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "shareModalBackdrop") {
+      document.getElementById("shareModalBackdrop").classList.remove("open");
+    }
+  });
+
+  document.getElementById("editorResetBtn").addEventListener("click", () => {
+    try {
+      localStorage.removeItem("cutieJarReplica_v2");
+      window.history.replaceState(null, "", window.location.href.split("#")[0]);
+    } catch (e) {}
+    config = structuredClone(DEFAULT_CONFIG);
     draftConfig = structuredClone(DEFAULT_CONFIG);
     openEditor();
   });
 
-  // Boot live view (load customized jar ONLY when opened via its specific share link)
-  (async function initApp() {
-    await loadFromUrlHashIfPresent();
-    window.addEventListener("hashchange", async () => {
-      await loadFromUrlHashIfPresent();
-      noteIndex = 0;
-      renderLiveExperience();
-      goToScreen(1);
-    });
+  // Boot live view (load customized jar ONLY when opened via its specific #jar=... link)
+  loadFromUrlHashIfPresent();
+  window.addEventListener("hashchange", () => {
+    loadFromUrlHashIfPresent();
+    noteIndex = 0;
     renderLiveExperience();
-  })();
+    goToScreen(1);
+  });
+  renderLiveExperience();
 </script>
 </body>
 </html>

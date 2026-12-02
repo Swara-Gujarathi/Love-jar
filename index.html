@@ -1099,7 +1099,7 @@
   <div id="liveView">
     <div class="site-watermark-badge" id="topWatermarkBadge" title="Tap to customize">
       <span class="wm-heart">♥</span>
-      <span>cutiesjar</span>
+      <span>TinyCrafts</span>
       <span class="wm-sub">• Make it yours to remove watermark</span>
     </div>
 
@@ -1750,75 +1750,18 @@
     return JSON.parse(new TextDecoder().decode(bytes));
   }
 
-  const LOOK_CODES = ["honey-jar", "cotton-candy", "mint-tin", "lemonade"];
-  const COMPACT_KEYS = [
-    "look", "theirName", "firstLine", "jarWords", "smallTop", "ifNoName",
-    "lineUnderJar", "openButton", "shakeTitle", "underShake", "afterNote",
-    "shakeBtnText", "onEachNote", "nextBtnText", "biggestLetter", "bottomTitle",
-    "underBottom", "topOfLetter", "bottomNextBtn", "photos", "stickers",
-    "captions", "photosTitle", "lineUnderPhotos", "photosNextBtn", "signedBy",
-    "waNumber", "endBigLine", "endUnderIt", "beforeSig", "waMsg", "waBtnText",
-    "replayBtnText"
-  ];
-
   function buildShareablePayload(sourceConfig = draftConfig) {
-    // Compact positional array + sparse custom reason overrides (only modified indices)
-    const vals = COMPACT_KEYS.map((key) => {
-      if (key === "look") {
-        const idx = LOOK_CODES.indexOf(sourceConfig.look);
-        return idx === 0 ? 0 : idx;
+    // Only include customized fields in the generated link so the base URL stays untouched
+    const payload = {
+      _id: (Date.now().toString(36) + Math.random().toString(36).slice(2, 6))
+    };
+    for (const key of Object.keys(DEFAULT_CONFIG)) {
+      if (key === "musicData" || key === "musicName") continue;
+      if (JSON.stringify(sourceConfig[key]) !== JSON.stringify(DEFAULT_CONFIG[key])) {
+        payload[key] = sourceConfig[key];
       }
-      return JSON.stringify(sourceConfig[key]) === JSON.stringify(DEFAULT_CONFIG[key]) ? 0 : sourceConfig[key];
-    });
-    while (vals.length > 0 && vals[vals.length - 1] === 0) {
-      vals.pop();
-    }
-
-    const customReasons = {};
-    sourceConfig.reasons.forEach((txt, i) => {
-      if (DEFAULT_CONFIG.reasons[i] !== txt) {
-        customReasons[i] = txt;
-      }
-    });
-
-    const payload = { v: 2, d: vals };
-    if (Object.keys(customReasons).length > 0) {
-      payload.r = customReasons;
-    }
-    if (sourceConfig.reasons.length !== DEFAULT_CONFIG.reasons.length) {
-      payload.n = sourceConfig.reasons.length;
     }
     return payload;
-  }
-
-  function expandCompactPayload(parsed) {
-    if (!parsed || parsed.v !== 2 || !Array.isArray(parsed.d)) {
-      return parsed || {};
-    }
-    const out = {};
-    parsed.d.forEach((val, i) => {
-      const key = COMPACT_KEYS[i];
-      if (!key || val === 0 || val === undefined) return;
-      if (key === "look" && typeof val === "number") {
-        out.look = LOOK_CODES[val] || "honey-jar";
-      } else {
-        out[key] = val;
-      }
-    });
-
-    const baseLen = typeof parsed.n === "number" ? parsed.n : DEFAULT_CONFIG.reasons.length;
-    const reasonsList = DEFAULT_CONFIG.reasons.slice(0, baseLen);
-    while (reasonsList.length < baseLen) {
-      reasonsList.push("Another little reason I love you.");
-    }
-    if (parsed.r && typeof parsed.r === "object") {
-      Object.entries(parsed.r).forEach(([k, v]) => {
-        const idx = Number(k);
-        if (!Number.isNaN(idx)) reasonsList[idx] = v;
-      });
-    }
-    out.reasons = reasonsList;
-    return out;
   }
 
   function generateShareUrl(sourceConfig = draftConfig) {
@@ -1837,8 +1780,7 @@
     }
     try {
       const parsed = decodePayloadFromBase64Url(match[1]);
-      const expanded = expandCompactPayload(parsed);
-      config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
+      config = { ...structuredClone(DEFAULT_CONFIG), ...parsed };
       document.body.classList.add("shared-gift-mode");
       return true;
     } catch (e) {
@@ -1848,8 +1790,8 @@
     }
   }
 
-  // Compress uploaded images tightly so links stay short
-  function compressImageToDataUrl(file, maxDim = 160, quality = 0.58) {
+  // Compress uploaded images so they fit cleanly inside the shareable URL hash
+  function compressImageToDataUrl(file, maxDim = 260, quality = 0.72) {
     return new Promise((resolve) => {
       const reader = new FileReader();
       reader.onload = () => {
@@ -2351,7 +2293,7 @@
   window.handleReplacePhoto = async function(slot, input) {
     const file = input.files?.[0];
     if (!file) return;
-    const compressed = await compressImageToDataUrl(file, 160, 0.58);
+    const compressed = await compressImageToDataUrl(file, 260, 0.72);
     draftConfig.photos[slot] = compressed;
     renderEditorPhotos();
     autoSaveConfig();

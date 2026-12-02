@@ -1556,7 +1556,7 @@
   const NOTE_PASTELS = ["var(--card-mint)", "var(--card-cream)", "var(--card-pink)", "var(--card-lavender)"];
 
   /* =========================================================
-     URL HASH ENCODING / DECODING & SHORT CLOUD LINK GENERATOR
+     URL HASH ENCODING / DECODING (NAME & SENDER ONLY)
      ========================================================= */
   function encodePayloadToBase64Url(obj) {
     const json = JSON.stringify(obj);
@@ -1579,227 +1579,44 @@
     return JSON.parse(new TextDecoder().decode(bytes));
   }
 
-  const LOOK_CODES = ["honey-jar", "cotton-candy", "mint-tin", "lemonade"];
-  const COMPACT_KEYS = [
-    "look", "theirName", "firstLine", "jarWords", "smallTop", "ifNoName",
-    "lineUnderJar", "openButton", "shakeTitle", "underShake", "afterNote",
-    "shakeBtnText", "onEachNote", "nextBtnText", "biggestLetter", "bottomTitle",
-    "underBottom", "topOfLetter", "bottomNextBtn", "photos", "stickers",
-    "captions", "photosTitle", "lineUnderPhotos", "photosNextBtn", "signedBy",
-    "waNumber", "endBigLine", "endUnderIt", "beforeSig", "waMsg", "waBtnText",
-    "replayBtnText"
-  ];
-
-  function buildShareablePayload(sourceConfig = draftConfig) {
-    const vals = COMPACT_KEYS.map((key) => {
-      if (key === "look") {
-        const idx = LOOK_CODES.indexOf(sourceConfig.look);
-        return idx === 0 ? 0 : idx;
-      }
-      return JSON.stringify(sourceConfig[key]) === JSON.stringify(DEFAULT_CONFIG[key]) ? 0 : sourceConfig[key];
-    });
-    while (vals.length > 0 && vals[vals.length - 1] === 0) {
-      vals.pop();
-    }
-
-    const customReasons = {};
-    sourceConfig.reasons.forEach((txt, i) => {
-      if (DEFAULT_CONFIG.reasons[i] !== txt) {
-        customReasons[i] = txt;
-      }
-    });
-
-    const payload = { v: 2, d: vals };
-    if (Object.keys(customReasons).length > 0) {
-      payload.r = customReasons;
-    }
-    if (sourceConfig.reasons.length !== DEFAULT_CONFIG.reasons.length) {
-      payload.n = sourceConfig.reasons.length;
-    }
-    return payload;
-  }
-
-  function expandCompactPayload(parsed) {
-    if (!parsed || parsed.v !== 2 || !Array.isArray(parsed.d)) {
-      return parsed || {};
-    }
-    const out = {};
-    parsed.d.forEach((val, i) => {
-      const key = COMPACT_KEYS[i];
-      if (!key || val === 0 || val === undefined) return;
-      if (key === "look" && typeof val === "number") {
-        out.look = LOOK_CODES[val] || "honey-jar";
-      } else {
-        out[key] = val;
-      }
-    });
-
-    const baseLen = typeof parsed.n === "number" ? parsed.n : DEFAULT_CONFIG.reasons.length;
-    const reasonsList = DEFAULT_CONFIG.reasons.slice(0, baseLen);
-    while (reasonsList.length < baseLen) {
-      reasonsList.push("Another little reason I love you.");
-    }
-    if (parsed.r && typeof parsed.r === "object") {
-      Object.entries(parsed.r).forEach(([k, v]) => {
-        const idx = Number(k);
-        if (!Number.isNaN(idx)) reasonsList[idx] = v;
-      });
-    }
-    out.reasons = reasonsList;
-    return out;
-  }
-
-  // Stores payload in free CORS-enabled JSON store to produce a super short #s= URL
-  async function generateShortShareUrl(sourceConfig = draftConfig) {
+  // Only encode recipient's name (to) and sender's signature (from) for a short link
+  function generateShortShareUrl(sourceConfig = draftConfig) {
     const baseUrl = window.location.href.split("#")[0];
-    const payload = buildShareablePayload(sourceConfig);
-    delete payload._id;
-    const jsonString = JSON.stringify(payload);
-
-    // 1. Try paste.rs (returns a short ID like https://paste.rs/AbCdE)
-    try {
-      const res = await fetch("https://paste.rs/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: jsonString
-      });
-      if (res.ok) {
-        const pasteUrl = (await res.text()).trim();
-        const idMatch = pasteUrl.match(/paste\.rs\/([a-zA-Z0-9]+)/);
-        if (idMatch && idMatch[1]) {
-          return `${baseUrl}#s=r_${idMatch[1]}`;
-        }
-      }
-    } catch (e) {}
-
-    // 2. Fallback: dpaste.org raw snippet (returns short ID)
-    try {
-      const form = new URLSearchParams();
-      form.append("content", jsonString);
-      form.append("syntax", "json");
-      form.append("expiry_days", "365");
-      const res = await fetch("https://dpaste.org/api/", {
-        method: "POST",
-        body: form
-      });
-      if (res.ok) {
-        const rawUrl = (await res.text()).trim();
-        const idMatch = rawUrl.match(/dpaste\.org\/([a-zA-Z0-9]+)/);
-        if (idMatch && idMatch[1]) {
-          return `${baseUrl}#s=p_${idMatch[1]}`;
-        }
-      }
-    } catch (e) {}
-
-    // 3. Offline / blocked fallback: compact inline hash (#j=...)
-    const encoded = encodePayloadToBase64Url(payload);
-    return `${baseUrl}#j=${encoded}`;
+    const toName = (sourceConfig.theirName || "").trim();
+    const fromName = (sourceConfig.signedBy || "").trim();
+    const shortData = {
+      to: toName,
+      from: fromName && fromName !== DEFAULT_CONFIG.signedBy ? fromName : ""
+    };
+    const encoded = encodePayloadToBase64Url(shortData);
+    return `${baseUrl}#u=${encoded}`;
   }
 
-  async function loadFromUrlHashIfPresent() {
+  function loadFromUrlHashIfPresent() {
     const hash = window.location.hash || "";
 
-    // Short link via #s=r_<id> (paste.rs) or #s=p_<id> (dpaste)
-    const prefixedShortMatch = hash.match(/^#s=([rp])_([a-zA-Z0-9_-]+)$/);
-    if (prefixedShortMatch) {
-      const [, provider, id] = prefixedShortMatch;
+    // Short link format (#u=...) carrying only recipient & sender names
+    const shortUserMatch = hash.match(/^#u=(.+)$/);
+    if (shortUserMatch) {
       try {
-        const endpoint = provider === "r"
-          ? `https://paste.rs/${id}`
-          : `https://dpaste.org/${id}/raw`;
-        const res = await fetch(endpoint);
-        if (res.ok) {
-          const parsed = await res.json();
-          const expanded = expandCompactPayload(parsed);
-          config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
-          document.body.classList.add("shared-gift-mode");
-          return true;
+        const parsed = decodePayloadFromBase64Url(shortUserMatch[1]);
+        config = structuredClone(DEFAULT_CONFIG);
+        if (parsed && typeof parsed.to === "string" && parsed.to.trim()) {
+          config.theirName = parsed.to.trim();
         }
-      } catch (e) {}
+        if (parsed && typeof parsed.from === "string" && parsed.from.trim()) {
+          config.signedBy = parsed.from.trim();
+        }
+        document.body.classList.add("shared-gift-mode");
+        return true;
+      } catch (e) {
+        config = structuredClone(DEFAULT_CONFIG);
+        document.body.classList.remove("shared-gift-mode");
+        return false;
+      }
     }
 
-    // Short link via #j=b_<id> or #j=p_<id>
-    const compactShortMatch = hash.match(/^#j=([bp])_([a-zA-Z0-9_-]+)$/);
-    if (compactShortMatch) {
-      const [, provider, id] = compactShortMatch;
-      try {
-        const endpoint = provider === "b"
-          ? `https://jsonblob.com/api/jsonBlob/${id}`
-          : `https://dpaste.org/${id}/raw`;
-        const headers = provider === "b" ? { "Accept": "application/json" } : {};
-        const res = await fetch(endpoint, { headers });
-        if (res.ok) {
-          const parsed = await res.json();
-          const expanded = expandCompactPayload(parsed);
-          config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
-          document.body.classList.add("shared-gift-mode");
-          return true;
-        }
-      } catch (e) {}
-    }
-
-    // Short link via #s= (supports jsonblob IDs and dpaste IDs)
-    const shortMatch = hash.match(/^#s=([a-zA-Z0-9_-]+)$/);
-    if (shortMatch) {
-      const id = shortMatch[1];
-      try {
-        const res = await fetch(`https://jsonblob.com/api/jsonBlob/${id}`, {
-          headers: { "Accept": "application/json" }
-        });
-        if (res.ok) {
-          const parsed = await res.json();
-          const expanded = expandCompactPayload(parsed);
-          config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
-          document.body.classList.add("shared-gift-mode");
-          return true;
-        }
-      } catch (e) {}
-
-      try {
-        const res = await fetch(`https://dpaste.org/${id}/raw`);
-        if (res.ok) {
-          const parsed = await res.json();
-          const expanded = expandCompactPayload(parsed);
-          config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
-          document.body.classList.add("shared-gift-mode");
-          return true;
-        }
-      } catch (e) {}
-    }
-
-    // Backward-compatible short link via jsonblob (#b=...)
-    const blobMatch = hash.match(/^#b=([a-zA-Z0-9_-]+)$/);
-    if (blobMatch) {
-      try {
-        const res = await fetch(`https://jsonblob.com/api/jsonBlob/${blobMatch[1]}`, {
-          headers: { "Accept": "application/json" }
-        });
-        if (res.ok) {
-          const parsed = await res.json();
-          const expanded = expandCompactPayload(parsed);
-          config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
-          document.body.classList.add("shared-gift-mode");
-          return true;
-        }
-      } catch (e) {}
-    }
-
-    // Short link via dpaste (#p=...)
-    const pasteMatch = hash.match(/^#p=([a-zA-Z0-9]+)$/);
-    if (pasteMatch) {
-      try {
-        const res = await fetch(`https://dpaste.org/${pasteMatch[1]}/raw`);
-        if (res.ok) {
-          const parsed = await res.json();
-          const expanded = expandCompactPayload(parsed);
-          config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
-          document.body.classList.add("shared-gift-mode");
-          return true;
-        }
-      } catch (e) {}
-    }
-
-    // Inline fallback (#j=..., #jar=... or #data=...)
+    // Backward-compatible inline hash fallback (#j=..., #jar=... or #data=...)
     const match = hash.match(/^#(?:j|jar|data)=(.+)$/);
     if (!match) {
       config = structuredClone(DEFAULT_CONFIG);
@@ -1808,8 +1625,7 @@
     }
     try {
       const parsed = decodePayloadFromBase64Url(match[1]);
-      const expanded = expandCompactPayload(parsed);
-      config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
+      config = { ...structuredClone(DEFAULT_CONFIG), ...parsed };
       document.body.classList.add("shared-gift-mode");
       return true;
     } catch (e) {
@@ -2353,17 +2169,7 @@
     draftConfig.reasons = draftConfig.reasons.map(r => r.trim()).filter(Boolean);
     if (!draftConfig.reasons.length) draftConfig.reasons = [...REASONS_100];
 
-    const liveBtn = document.getElementById("makeItLiveBtn");
-    const prevBtnText = liveBtn.textContent;
-    if (showSharePopup) {
-      liveBtn.textContent = "Creating short link...";
-      liveBtn.disabled = true;
-    }
-
-    const shareUrl = showSharePopup ? await generateShortShareUrl(draftConfig) : "";
-
-    liveBtn.textContent = prevBtnText;
-    liveBtn.disabled = false;
+    const shareUrl = showSharePopup ? generateShortShareUrl(draftConfig) : "";
 
     // Always keep the live page itself on the untouched original template unless opened via a shared hash
     config = structuredClone(DEFAULT_CONFIG);
@@ -2418,7 +2224,7 @@
   document.getElementById("closeShareModalBtn").addEventListener("click", () => {
     const shareUrl = document.getElementById("shareUrlInput").value;
     document.getElementById("shareModalBackdrop").classList.remove("open");
-    if (shareUrl && (shareUrl.includes("#j=") || shareUrl.includes("#s=") || shareUrl.includes("#b=") || shareUrl.includes("#p=") || shareUrl.includes("#jar="))) {
+    if (shareUrl && (shareUrl.includes("#u=") || shareUrl.includes("#j=") || shareUrl.includes("#jar=") || shareUrl.includes("#data="))) {
       window.location.href = shareUrl;
     }
   });
@@ -2511,10 +2317,10 @@
   });
 
   // Boot live view (load customized jar ONLY when opened via its specific share link)
-  (async function initApp() {
-    await loadFromUrlHashIfPresent();
-    window.addEventListener("hashchange", async () => {
-      await loadFromUrlHashIfPresent();
+  (function initApp() {
+    loadFromUrlHashIfPresent();
+    window.addEventListener("hashchange", () => {
+      loadFromUrlHashIfPresent();
       noteIndex = 0;
       renderLiveExperience();
       goToScreen(1);

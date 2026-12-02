@@ -1653,23 +1653,21 @@
   async function generateShortShareUrl(sourceConfig = draftConfig) {
     const baseUrl = window.location.href.split("#")[0];
     const payload = buildShareablePayload(sourceConfig);
+    delete payload._id;
     const jsonString = JSON.stringify(payload);
 
-    // 1. Try npoint.io / jsonblob.com / dpaste.org for a short #j=... ID
+    // 1. Try paste.rs (returns a short ID like https://paste.rs/AbCdE)
     try {
-      const res = await fetch("https://jsonblob.com/api/jsonBlob", {
+      const res = await fetch("https://paste.rs/", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: jsonString
       });
       if (res.ok) {
-        const loc = res.headers.get("Location") || res.headers.get("location") || "";
-        const idMatch = loc.match(/\/([a-zA-Z0-9_-]+)$/);
+        const pasteUrl = (await res.text()).trim();
+        const idMatch = pasteUrl.match(/paste\.rs\/([a-zA-Z0-9]+)/);
         if (idMatch && idMatch[1]) {
-          return `${baseUrl}#j=b_${idMatch[1]}`;
+          return `${baseUrl}#s=r_${idMatch[1]}`;
         }
       }
     } catch (e) {}
@@ -1688,7 +1686,7 @@
         const rawUrl = (await res.text()).trim();
         const idMatch = rawUrl.match(/dpaste\.org\/([a-zA-Z0-9]+)/);
         if (idMatch && idMatch[1]) {
-          return `${baseUrl}#j=p_${idMatch[1]}`;
+          return `${baseUrl}#s=p_${idMatch[1]}`;
         }
       }
     } catch (e) {}
@@ -1700,6 +1698,25 @@
 
   async function loadFromUrlHashIfPresent() {
     const hash = window.location.hash || "";
+
+    // Short link via #s=r_<id> (paste.rs) or #s=p_<id> (dpaste)
+    const prefixedShortMatch = hash.match(/^#s=([rp])_([a-zA-Z0-9_-]+)$/);
+    if (prefixedShortMatch) {
+      const [, provider, id] = prefixedShortMatch;
+      try {
+        const endpoint = provider === "r"
+          ? `https://paste.rs/${id}`
+          : `https://dpaste.org/${id}/raw`;
+        const res = await fetch(endpoint);
+        if (res.ok) {
+          const parsed = await res.json();
+          const expanded = expandCompactPayload(parsed);
+          config = { ...structuredClone(DEFAULT_CONFIG), ...expanded };
+          document.body.classList.add("shared-gift-mode");
+          return true;
+        }
+      } catch (e) {}
+    }
 
     // Short link via #j=b_<id> or #j=p_<id>
     const compactShortMatch = hash.match(/^#j=([bp])_([a-zA-Z0-9_-]+)$/);

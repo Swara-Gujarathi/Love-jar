@@ -158,6 +158,38 @@
     margin-bottom: 10px;
   }
 
+  /* Always-Visible Top Watermark Badge */
+  .site-watermark-badge {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(59, 40, 32, 0.18);
+    border-radius: 999px;
+    padding: 5px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--ink-dark);
+    box-shadow: 0 4px 12px rgba(59, 40, 32, 0.09);
+    z-index: 48;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .site-watermark-badge .wm-heart {
+    color: var(--primary);
+  }
+
+  .site-watermark-badge .wm-sub {
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
   .body-line {
     font-family: 'Nunito', sans-serif;
     font-size: 1.02rem;
@@ -535,6 +567,49 @@
     box-shadow: 0 2px 8px rgba(59, 40, 32, 0.08);
   }
   body.shared-gift-mode .subtle-customize-pill { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* Preview Watermark Pill (Visible before "Make it live", hidden on shared links) */
+  .watermark-banner {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+    border: 1.5px solid rgba(59, 40, 32, 0.16);
+    border-radius: 14px;
+    padding: 6px 14px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(59, 40, 32, 0.08);
+    z-index: 44;
+    cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.2s ease;
+    max-width: 90vw;
+  }
+  .watermark-banner:hover {
+    transform: translateX(-50%) scale(1.02);
+  }
+  .watermark-brand {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--ink-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .watermark-brand span {
+    color: var(--primary);
+  }
+  .watermark-sub {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-top: 1px;
+  }
+  body.shared-gift-mode .watermark-banner {
+    display: none;
+  }
 
   /* "Your jar is live!" Share Modal */
   .share-modal-backdrop {
@@ -1022,6 +1097,12 @@
        1. LIVE PREVIEW VIEW (EXACT VIDEO 1 EXPERIENCE)
        ========================================================= -->
   <div id="liveView">
+    <div class="site-watermark-badge" id="topWatermarkBadge" title="Tap to customize">
+      <span class="wm-heart">♥</span>
+      <span>cutiesjar</span>
+      <span class="wm-sub">• Make it yours to remove watermark</span>
+    </div>
+
     <main class="stage-container">
 
       <!-- SCREEN 1: INTRO JAR -->
@@ -1631,21 +1712,22 @@
     endBigLine: "And I'm still counting",
     endUnderIt: "The jar is never really empty. I keep adding more.",
     beforeSig: "Yours,",
-    waMsg: "I read every note in the jar 🥺 Here is one back:",
+    waMsg: "I read every note in the jar! Here is one back:",
     waBtnText: "Send one back",
     replayBtnText: "Shake it again",
     musicData: null,
     musicName: ""
   };
 
-  let config = JSON.parse(localStorage.getItem("cutieJarReplica_v2")) || structuredClone(DEFAULT_CONFIG);
+  let config = structuredClone(DEFAULT_CONFIG);
+  let draftConfig = structuredClone(DEFAULT_CONFIG);
   let currentScreen = 1;
   let noteIndex = 0;
   let soundEnabled = true;
   let audioCtx = null;
 
   /* =========================================================
-     URL HASH ENCODING / DECODING (#data=...) FOR ZERO-BACKEND SHARING
+     URL HASH ENCODING / DECODING (#jar=...) FOR UNIQUE LINKS
      ========================================================= */
   function encodePayloadToBase64Url(obj) {
     const json = JSON.stringify(obj);
@@ -1668,39 +1750,42 @@
     return JSON.parse(new TextDecoder().decode(bytes));
   }
 
-  function buildShareablePayload() {
-    // Store only changed fields + compressed photos so the share URL stays compact
-    const payload = {};
+  function buildShareablePayload(sourceConfig = draftConfig) {
+    // Only include customized fields in the generated link so the base URL stays untouched
+    const payload = {
+      _id: (Date.now().toString(36) + Math.random().toString(36).slice(2, 6))
+    };
     for (const key of Object.keys(DEFAULT_CONFIG)) {
       if (key === "musicData" || key === "musicName") continue;
-      if (JSON.stringify(config[key]) !== JSON.stringify(DEFAULT_CONFIG[key])) {
-        payload[key] = config[key];
+      if (JSON.stringify(sourceConfig[key]) !== JSON.stringify(DEFAULT_CONFIG[key])) {
+        payload[key] = sourceConfig[key];
       }
     }
     return payload;
   }
 
-  function generateShareUrl() {
-    const encoded = encodePayloadToBase64Url(buildShareablePayload());
+  function generateShareUrl(sourceConfig = draftConfig) {
+    const encoded = encodePayloadToBase64Url(buildShareablePayload(sourceConfig));
     const baseUrl = window.location.href.split("#")[0];
-    try {
-      window.history.replaceState(null, "", `#data=${encoded}`);
-    } catch (e) {
-      window.location.hash = `data=${encoded}`;
-    }
-    return `${baseUrl}#data=${encoded}`;
+    return `${baseUrl}#jar=${encoded}`;
   }
 
   function loadFromUrlHashIfPresent() {
     const hash = window.location.hash || "";
-    if (!hash.startsWith("#data=")) return false;
+    const match = hash.match(/^#(?:jar|data)=(.+)$/);
+    if (!match) {
+      config = structuredClone(DEFAULT_CONFIG);
+      document.body.classList.remove("shared-gift-mode");
+      return false;
+    }
     try {
-      const raw = hash.slice(6);
-      const parsed = decodePayloadFromBase64Url(raw);
+      const parsed = decodePayloadFromBase64Url(match[1]);
       config = { ...structuredClone(DEFAULT_CONFIG), ...parsed };
       document.body.classList.add("shared-gift-mode");
       return true;
     } catch (e) {
+      config = structuredClone(DEFAULT_CONFIG);
+      document.body.classList.remove("shared-gift-mode");
       return false;
     }
   }
@@ -2163,22 +2248,22 @@
      "MAKE IT YOURS" FULL-SCREEN EDITOR LOGIC (VIDEO 2)
      ========================================================= */
   function updateMiniPreview() {
-    document.body.setAttribute("data-theme", config.look);
-    const who = (config.theirName && config.theirName.trim())
-      ? config.theirName.trim()
-      : (config.ifNoName || "Hey you");
-    document.getElementById("miniTopTag").textContent = config.smallTop;
-    document.getElementById("miniTitle").innerHTML = `<span>${escapeHtml(who)},</span> ${escapeHtml(config.firstLine)}`;
-    document.getElementById("miniSub").textContent = config.lineUnderJar;
-    document.getElementById("miniBtn").textContent = config.openButton;
-    document.getElementById("miniJarPreview").innerHTML = renderJarSVG({ open: false, showLabel: true, mini: true });
+    document.body.setAttribute("data-theme", draftConfig.look);
+    const who = (draftConfig.theirName && draftConfig.theirName.trim())
+      ? draftConfig.theirName.trim()
+      : (draftConfig.ifNoName || "Hey you");
+    document.getElementById("miniTopTag").textContent = draftConfig.smallTop;
+    document.getElementById("miniTitle").innerHTML = `<span>${escapeHtml(who)},</span> ${escapeHtml(draftConfig.firstLine)}`;
+    document.getElementById("miniSub").textContent = draftConfig.lineUnderJar;
+    document.getElementById("miniBtn").textContent = draftConfig.openButton;
+    document.getElementById("miniJarPreview").innerHTML = renderJarSVG({ open: false, showLabel: true, mini: true, source: draftConfig });
   }
 
   function renderEditorReasonsList() {
     const container = document.getElementById("edReasonsList");
-    document.getElementById("edReasonCount").textContent = config.reasons.length;
+    document.getElementById("edReasonCount").textContent = draftConfig.reasons.length;
     container.innerHTML = "";
-    config.reasons.forEach((txt, i) => {
+    draftConfig.reasons.forEach((txt, i) => {
       const row = document.createElement("div");
       row.className = "reason-row-item";
       row.innerHTML = `
@@ -2186,7 +2271,7 @@
         <input class="ed-input" value="${escapeHtml(txt)}" data-ridx="${i}" style="padding:8px 11px; font-size:0.86rem;" />
       `;
       row.querySelector("input").addEventListener("input", (e) => {
-        config.reasons[i] = e.target.value;
+        draftConfig.reasons[i] = e.target.value;
         autoSaveConfig();
       });
       container.appendChild(row);
@@ -2196,12 +2281,12 @@
   function renderEditorPhotos() {
     for (let i = 0; i < 3; i++) {
       const thumb = document.getElementById(`edThumb${i}`);
-      if (config.photos[i]) {
-        thumb.innerHTML = `<img src="${config.photos[i]}" alt="Photo ${i + 1}" />`;
+      if (draftConfig.photos[i]) {
+        thumb.innerHTML = `<img src="${draftConfig.photos[i]}" alt="Photo ${i + 1}" />`;
       } else {
         thumb.innerHTML = getDefaultPolaroidArt(i);
       }
-      document.getElementById(`edCap${i}`).value = config.captions[i] || "";
+      document.getElementById(`edCap${i}`).value = draftConfig.captions[i] || "";
     }
   }
 
@@ -2209,69 +2294,70 @@
     const file = input.files?.[0];
     if (!file) return;
     const compressed = await compressImageToDataUrl(file, 260, 0.72);
-    config.photos[slot] = compressed;
+    draftConfig.photos[slot] = compressed;
     renderEditorPhotos();
     autoSaveConfig();
   };
 
   window.cycleSticker = function(slot) {
-    const cur = config.stickers[slot] || "";
+    const cur = draftConfig.stickers[slot] || "";
     const nextIdx = (STICKER_CHOICES.indexOf(cur) + 1) % STICKER_CHOICES.length;
-    config.stickers[slot] = STICKER_CHOICES[nextIdx];
+    draftConfig.stickers[slot] = STICKER_CHOICES[nextIdx];
     autoSaveConfig();
   };
 
   function autoSaveConfig() {
-    localStorage.setItem("cutieJarReplica_v2", JSON.stringify(config));
+    // Keep edits in draftConfig & mini preview without overwriting the base website's saved config
     const badge = document.getElementById("savedStatusBadge");
-    badge.textContent = "✓ Saved on this device";
+    badge.textContent = "✓ Draft ready for link";
     updateMiniPreview();
   }
 
   function openEditor() {
+    draftConfig = structuredClone(config);
     document.getElementById("liveView").classList.add("hidden");
     document.getElementById("editorView").classList.add("active");
 
     document.querySelectorAll(".look-card").forEach(card => {
-      card.classList.toggle("selected", card.getAttribute("data-look") === config.look);
+      card.classList.toggle("selected", card.getAttribute("data-look") === draftConfig.look);
     });
 
-    document.getElementById("edTheirName").value = config.theirName || "";
-    document.getElementById("edFirstLine").value = config.firstLine;
-    document.getElementById("edJarWords").value = config.jarWords;
-    document.getElementById("edSmallTop").value = config.smallTop;
-    document.getElementById("edIfNoName").value = config.ifNoName;
-    document.getElementById("edLineUnderJar").value = config.lineUnderJar;
-    document.getElementById("edOpenButton").value = config.openButton;
+    document.getElementById("edTheirName").value = draftConfig.theirName || "";
+    document.getElementById("edFirstLine").value = draftConfig.firstLine;
+    document.getElementById("edJarWords").value = draftConfig.jarWords;
+    document.getElementById("edSmallTop").value = draftConfig.smallTop;
+    document.getElementById("edIfNoName").value = draftConfig.ifNoName;
+    document.getElementById("edLineUnderJar").value = draftConfig.lineUnderJar;
+    document.getElementById("edOpenButton").value = draftConfig.openButton;
 
-    document.getElementById("edShakeTitle").value = config.shakeTitle;
-    document.getElementById("edUnderShake").value = config.underShake;
-    document.getElementById("edAfterNote").value = config.afterNote;
-    document.getElementById("edShakeBtnText").value = config.shakeBtnText;
-    document.getElementById("edOnEachNote").value = config.onEachNote;
-    document.getElementById("edNextBtnText").value = config.nextBtnText;
+    document.getElementById("edShakeTitle").value = draftConfig.shakeTitle;
+    document.getElementById("edUnderShake").value = draftConfig.underShake;
+    document.getElementById("edAfterNote").value = draftConfig.afterNote;
+    document.getElementById("edShakeBtnText").value = draftConfig.shakeBtnText;
+    document.getElementById("edOnEachNote").value = draftConfig.onEachNote;
+    document.getElementById("edNextBtnText").value = draftConfig.nextBtnText;
 
-    document.getElementById("edBiggestLetter").value = config.biggestLetter;
-    document.getElementById("edBottomTitle").value = config.bottomTitle;
-    document.getElementById("edUnderBottom").value = config.underBottom;
-    document.getElementById("edTopOfLetter").value = config.topOfLetter;
-    document.getElementById("edBottomNextBtn").value = config.bottomNextBtn;
+    document.getElementById("edBiggestLetter").value = draftConfig.biggestLetter;
+    document.getElementById("edBottomTitle").value = draftConfig.bottomTitle;
+    document.getElementById("edUnderBottom").value = draftConfig.underBottom;
+    document.getElementById("edTopOfLetter").value = draftConfig.topOfLetter;
+    document.getElementById("edBottomNextBtn").value = draftConfig.bottomNextBtn;
 
-    document.getElementById("edPhotosTitle").value = config.photosTitle;
-    document.getElementById("edLineUnderPhotos").value = config.lineUnderPhotos;
-    document.getElementById("edPhotosNextBtn").value = config.photosNextBtn;
+    document.getElementById("edPhotosTitle").value = draftConfig.photosTitle;
+    document.getElementById("edLineUnderPhotos").value = draftConfig.lineUnderPhotos;
+    document.getElementById("edPhotosNextBtn").value = draftConfig.photosNextBtn;
 
-    document.getElementById("edSignedBy").value = config.signedBy;
-    document.getElementById("edWaNumber").value = config.waNumber || "";
+    document.getElementById("edSignedBy").value = draftConfig.signedBy;
+    document.getElementById("edWaNumber").value = draftConfig.waNumber || "";
 
-    document.getElementById("edEndBigLine").value = config.endBigLine;
-    document.getElementById("edEndUnderIt").value = config.endUnderIt;
-    document.getElementById("edBeforeSig").value = config.beforeSig;
-    document.getElementById("edWaMsg").value = config.waMsg;
-    document.getElementById("edWaBtnText").value = config.waBtnText;
-    document.getElementById("edReplayBtnText").value = config.replayBtnText;
+    document.getElementById("edEndBigLine").value = draftConfig.endBigLine;
+    document.getElementById("edEndUnderIt").value = draftConfig.endUnderIt;
+    document.getElementById("edBeforeSig").value = draftConfig.beforeSig;
+    document.getElementById("edWaMsg").value = draftConfig.waMsg;
+    document.getElementById("edWaBtnText").value = draftConfig.waBtnText;
+    document.getElementById("edReplayBtnText").value = draftConfig.replayBtnText;
 
-    document.getElementById("edMusicStatus").textContent = config.musicName || "No music";
+    document.getElementById("edMusicStatus").textContent = draftConfig.musicName || "No music";
 
     renderEditorReasonsList();
     renderEditorPhotos();
@@ -2280,11 +2366,16 @@
   }
 
   function closeEditorAndMakeLive(showSharePopup = true) {
-    config.reasons = config.reasons.map(r => r.trim()).filter(Boolean);
-    if (!config.reasons.length) config.reasons = [...REASONS_100];
-    autoSaveConfig();
+    draftConfig.reasons = draftConfig.reasons.map(r => r.trim()).filter(Boolean);
+    if (!draftConfig.reasons.length) draftConfig.reasons = [...REASONS_100];
 
-    const shareUrl = generateShareUrl();
+    const shareUrl = generateShareUrl(draftConfig);
+
+    // Always keep the live page itself on the untouched original template unless opened via #jar=...
+    config = structuredClone(DEFAULT_CONFIG);
+    try {
+      window.history.replaceState(null, "", window.location.href.split("#")[0]);
+    } catch (e) {}
 
     document.getElementById("editorView").classList.remove("active");
     document.getElementById("liveView").classList.remove("hidden");
@@ -2326,7 +2417,7 @@
     card.addEventListener("click", () => {
       document.querySelectorAll(".look-card").forEach(c => c.classList.remove("selected"));
       card.classList.add("selected");
-      config.look = card.getAttribute("data-look");
+      draftConfig.look = card.getAttribute("data-look");
       autoSaveConfig();
     });
   });
@@ -2366,20 +2457,20 @@
 
   fieldBindings.forEach(([elId, key]) => {
     document.getElementById(elId).addEventListener("input", (e) => {
-      config[key] = e.target.value;
+      draftConfig[key] = e.target.value;
       autoSaveConfig();
     });
   });
 
   [0, 1, 2].forEach(i => {
     document.getElementById(`edCap${i}`).addEventListener("input", (e) => {
-      config.captions[i] = e.target.value;
+      draftConfig.captions[i] = e.target.value;
       autoSaveConfig();
     });
   });
 
   document.getElementById("edAddReasonBtn").addEventListener("click", () => {
-    config.reasons.push("Another little reason I love you.");
+    draftConfig.reasons.push("Another little reason I love you.");
     renderEditorReasonsList();
     autoSaveConfig();
   });
@@ -2389,8 +2480,8 @@
     if (!file || file.size > 3 * 1024 * 1024) return;
     const reader = new FileReader();
     reader.onload = () => {
-      config.musicData = reader.result;
-      config.musicName = file.name;
+      draftConfig.musicData = reader.result;
+      draftConfig.musicName = file.name;
       document.getElementById("edMusicStatus").textContent = file.name;
       autoSaveConfig();
     };
@@ -2421,7 +2512,11 @@
   });
 
   document.getElementById("closeShareModalBtn").addEventListener("click", () => {
+    const shareUrl = document.getElementById("shareUrlInput").value;
     document.getElementById("shareModalBackdrop").classList.remove("open");
+    if (shareUrl && shareUrl.includes("#jar=")) {
+      window.location.href = shareUrl;
+    }
   });
 
   document.getElementById("shareModalBackdrop").addEventListener("click", (e) => {
@@ -2431,22 +2526,22 @@
   });
 
   document.getElementById("editorResetBtn").addEventListener("click", () => {
-    localStorage.removeItem("cutieJarReplica_v2");
     try {
+      localStorage.removeItem("cutieJarReplica_v2");
       window.history.replaceState(null, "", window.location.href.split("#")[0]);
     } catch (e) {}
     config = structuredClone(DEFAULT_CONFIG);
+    draftConfig = structuredClone(DEFAULT_CONFIG);
     openEditor();
   });
 
-  // Boot live view (prioritize shared #data= URL if opened from a shared link)
+  // Boot live view (load customized jar ONLY when opened via its specific #jar=... link)
   loadFromUrlHashIfPresent();
   window.addEventListener("hashchange", () => {
-    if (loadFromUrlHashIfPresent()) {
-      noteIndex = 0;
-      renderLiveExperience();
-      goToScreen(1);
-    }
+    loadFromUrlHashIfPresent();
+    noteIndex = 0;
+    renderLiveExperience();
+    goToScreen(1);
   });
   renderLiveExperience();
 </script>
